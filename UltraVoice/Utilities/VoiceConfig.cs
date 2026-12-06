@@ -180,6 +180,8 @@ namespace UltraVoice.Utilities
 
         void BuildVoiceActors() //PROCEDIMIENTO DE PRUEBA, COMENTAR SI NO SE USARÁ
         {
+            ConfigPanel actors = UltraVoicePlugin.ActorPanel;
+            
             UltraVoicePlugin.SwordsmachineVoiceActorField = CreateActorSetting("smvoiceactor", "Swordsmachine", UltraVoicePlugin.SwordsmachineVoiceActor.EnderGear, actors,
                 (UltraVoicePlugin.SwordsmachineVoiceActor.EnderGear, "EnderGear"));
         }
