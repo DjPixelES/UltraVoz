@@ -185,9 +185,10 @@ namespace UltraVoice
 
         public enum SwordsmachineVoiceActor
         {
-            Mel,
-            Noto,
-            Soil
+            EnderGear
+            //Mel,
+            //Noto,
+            //Soil
         }
 
         public enum SentryVoiceActor
