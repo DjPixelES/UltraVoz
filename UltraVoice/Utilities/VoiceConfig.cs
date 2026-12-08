@@ -237,10 +237,13 @@ namespace UltraVoice.Utilities
                 (UltraVoicePlugin.ShopTerminalVoiceActor.Bouncy, "Bouncy"),
                 (UltraVoicePlugin.ShopTerminalVoiceActor.Goober, "Goober"));
 
-            UltraVoicePlugin.SwordsmachineVoiceActorField = CreateActorSetting("smvoiceactor", "Swordsmachine", UltraVoicePlugin.SwordsmachineVoiceActor.Mel, actors,
+            /*UltraVoicePlugin.SwordsmachineVoiceActorField = CreateActorSetting("smvoiceactor", "Swordsmachine", UltraVoicePlugin.SwordsmachineVoiceActor.Mel, actors,
                 (UltraVoicePlugin.SwordsmachineVoiceActor.Mel, "Mel"),
                 (UltraVoicePlugin.SwordsmachineVoiceActor.Noto, "Noto"),
-                (UltraVoicePlugin.SwordsmachineVoiceActor.Soil, "Buried Soil"));
+                (UltraVoicePlugin.SwordsmachineVoiceActor.Soil, "Buried Soil"));*/
+
+            UltraVoicePlugin.SwordsmachineVoiceActorField = CreateActorSetting("smvoiceactor", "Swordsmachine", UltraVoicePlugin.SwordsmachineVoiceActor.EnderGear, actors,
+                (UltraVoicePlugin.SwordsmachineVoiceActor.EnderGear, "EnderGear"));
 
             UltraVoicePlugin.V1VoiceActorField = CreateActorSetting("v1voiceactor", "V1", UltraVoicePlugin.V1VoiceActor.HashCap, actors,
                 (UltraVoicePlugin.V1VoiceActor.Cyberlord, "Cyberlord (Masc)"),
