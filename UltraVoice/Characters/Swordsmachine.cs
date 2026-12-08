@@ -207,7 +207,7 @@ namespace UltraVoice.Characters
 
             switch (UltraVoicePlugin.SwordsmachineVoiceActorField.value)
             {
-                case UltraVoicePlugin.SwordsmachineVoiceActor.Ender:
+                case UltraVoicePlugin.SwordsmachineVoiceActor.EnderGear:
                     return enderClips;
                 default:
                     return enderClips;
