@@ -18,14 +18,14 @@ namespace UltraVoice.Utilities
             Config = PluginConfigurator.Create(UltraVoicePlugin.PluginName, UltraVoicePlugin.PluginGuid);
             Config.icon = UpdateChecker.LoadIcon("UltraVoice.Images.notiffy_icon.png");
 
-            UltraVoicePlugin.TogglesPanel = CreatePanel(Root, "toggles", "Enemy Line Toggles");
-            UltraVoicePlugin.ActorPanel = CreatePanel(Root, "actors", "Voice Actors");
-            UltraVoicePlugin.VolumePanel = CreatePanel(Root, "volumes", "Volume Levels");
-            UltraVoicePlugin.SubtitleColorsPanel = CreatePanel(Root, "subtitlecolors", "Subtitle Colors");
+            UltraVoicePlugin.TogglesPanel = CreatePanel(Root, "toggles", "Activar/desactivar líneas de enemigos");
+            UltraVoicePlugin.ActorPanel = CreatePanel(Root, "actors", "Actores de voz");
+            UltraVoicePlugin.VolumePanel = CreatePanel(Root, "volumes", "Volumen");
+            UltraVoicePlugin.SubtitleColorsPanel = CreatePanel(Root, "subtitlecolors", "Colores de subtítulos");
 
-            UltraVoicePlugin.VoiceCooldown = CreateSlider(Root, "cooldown", "Voice Cooldown", 0.25f, 0f, 0.5f, 2);
+            UltraVoicePlugin.VoiceCooldown = CreateSlider(Root, "cooldown", "Tiempo entre línea y línea", 0.25f, 0f, 0.5f, 2);
 
-            UltraVoicePlugin.SubtitleLimit = new IntField(Root, "Max Allowed Subtitles", "subtitlelimit", 5, 1, 10);
+            UltraVoicePlugin.SubtitleLimit = new IntField(Root, "Subtítulos máximos", "subtitlelimit", 5, 1, 10);
 
             BuildToggles();
             BuildSubtitleColors();
@@ -65,110 +65,110 @@ namespace UltraVoice.Utilities
         {
             ConfigPanel toggles = UltraVoicePlugin.TogglesPanel;
 
-            UltraVoicePlugin.MasterVoiceEnabled = CreateSetting("mastervoice", "Enable Voice Lines", true, toggles);
+            UltraVoicePlugin.MasterVoiceEnabled = CreateSetting("mastervoice", "Activar líneas de voz", true, toggles);
 
-            ConfigPanel enemies = CreatePanel(toggles, "enemytoggles", "Enemy Toggles");
+            ConfigPanel enemies = CreatePanel(toggles, "enemytoggles", "Lista de enemigos con voz");
             UltraVoicePlugin.EnemyTogglesPanel = enemies;
 
-            UltraVoicePlugin.CerberusVoiceEnabled = CreateEnemyToggle("cerberusvoice", "Cerberus", true, enemies);
-            UltraVoicePlugin.DeathcatcherVoiceEnabled = CreateEnemyToggle("deathcatchervoice", "Deathcatcher", true, enemies);
-            UltraVoicePlugin.EarthmoverVoiceEnabled = CreateEnemyToggle("earthmovervoice", "Earthmover", true, enemies);
-            UltraVoicePlugin.FerrymanVoiceEnabled = CreateEnemyToggle("ferrymanvoice", "Ferryman", true, enemies);
-            UltraVoicePlugin.FilthVoiceEnabled = CreateEnemyToggle("filthvoice", "Filth", true, enemies);
-            UltraVoicePlugin.GeryonVoiceEnabled = CreateEnemyToggle("geryonvoice", "Geryon", true, enemies);
-            UltraVoicePlugin.GuttermanVoiceEnabled = CreateEnemyToggle("guttermanvoice", "Gutterman", true, enemies);
-            UltraVoicePlugin.GuttertankVoiceEnabled = CreateEnemyToggle("guttertankvoice", "Guttertank", true, enemies);
-            UltraVoicePlugin.MassVoiceEnabled = CreateEnemyToggle("massvoice", "Hideous Mass", true, enemies);
-            UltraVoicePlugin.IdolVoiceEnabled = CreateEnemyToggle("idolvoice", "Idol", true, enemies);
-            UltraVoicePlugin.InsurrectionistVoiceEnabled = CreateEnemyToggle("Insurrectionist", "Insurrectionist", true, enemies);
-            UltraVoicePlugin.LeviathanVoiceEnabled = CreateEnemyToggle("levivoice", "Leviathan", true, enemies);
-            UltraVoicePlugin.MauriceVoiceEnabled = CreateEnemyToggle("mauricevoice", "Malicious Face", true, enemies);
-            UltraVoicePlugin.MannequinVoiceEnabled = CreateEnemyToggle("mannequinvoice", "Mannequin", true, enemies);
-            UltraVoicePlugin.MindflayerVoiceEnabled = CreateEnemyToggle("mindflayervoice", "Mindflayer", true, enemies);
-            UltraVoicePlugin.MirrorReaperVoiceEnabled = CreateEnemyToggle("mirrorreapervoice", "Mirror Reaper", true, enemies);
-            UltraVoicePlugin.PowerAltVoiceEnabled = CreateEnemyToggle("poweraltvoice", "Power Alt", true, enemies);
-            UltraVoicePlugin.ProvidenceVoiceEnabled = CreateEnemyToggle("providencevoice", "Providence", true, enemies);
-            UltraVoicePlugin.SchismVoiceEnabled = CreateEnemyToggle("schismvoice", "Schism", true, enemies);
-            UltraVoicePlugin.SentryVoiceEnabled = CreateEnemyToggle("sentryvoice", "Sentry", true, enemies);
-            UltraVoicePlugin.ShopTerminalVoiceEnabled = CreateEnemyToggle("shopterminalvoice", "Shop Terminal", true, enemies);
-            UltraVoicePlugin.SoldierVoiceEnabled = CreateEnemyToggle("soldiervoice", "Soldier", true, enemies);
-            UltraVoicePlugin.StalkerVoiceEnabled = CreateEnemyToggle("stalkervoice", "Stalker", true, enemies);
-            UltraVoicePlugin.StrayVoiceEnabled = CreateEnemyToggle("strayvoice", "Stray", true, enemies);
-            UltraVoicePlugin.StreetcleanerVoiceEnabled = CreateEnemyToggle("streetcleanervoice", "Streetcleaner", true, enemies);
-            UltraVoicePlugin.SwordsmachineVoiceEnabled = CreateEnemyToggle("swordsmachinevoice", "Swordsmachine", true, enemies);
-            UltraVoicePlugin.V1VoiceEnabled = CreateEnemyToggle("v1voice", "V1", true, enemies);
+            /*UltraVoicePlugin.CerberusVoiceEnabled = CreateEnemyToggle("cerberusvoice", "Cerbero", true, enemies);
+            UltraVoicePlugin.DeathcatcherVoiceEnabled = CreateEnemyToggle("deathcatchervoice", "Atrapamuertes", true, enemies);
+            UltraVoicePlugin.EarthmoverVoiceEnabled = CreateEnemyToggle("earthmovervoice", "Devastamundos", true, enemies);
+            UltraVoicePlugin.FerrymanVoiceEnabled = CreateEnemyToggle("ferrymanvoice", "Barquero", true, enemies);
+            UltraVoicePlugin.FilthVoiceEnabled = CreateEnemyToggle("filthvoice", "Inmundo", true, enemies);
+            UltraVoicePlugin.GeryonVoiceEnabled = CreateEnemyToggle("geryonvoice", "Gerión", true, enemies);
+            UltraVoicePlugin.GuttermanVoiceEnabled = CreateEnemyToggle("guttermanvoice", "Alcantarillero", true, enemies);
+            UltraVoicePlugin.GuttertankVoiceEnabled = CreateEnemyToggle("guttertankvoice", "Alcantaritanque", true, enemies);
+            UltraVoicePlugin.MassVoiceEnabled = CreateEnemyToggle("massvoice", "Masa Horrenda", true, enemies);
+            UltraVoicePlugin.IdolVoiceEnabled = CreateEnemyToggle("idolvoice", "Ídolo", true, enemies);
+            UltraVoicePlugin.InsurrectionistVoiceEnabled = CreateEnemyToggle("Insurrectionist", "Insurrecto", true, enemies);
+            UltraVoicePlugin.LeviathanVoiceEnabled = CreateEnemyToggle("levivoice", "Leviatán", true, enemies);
+            UltraVoicePlugin.MauriceVoiceEnabled = CreateEnemyToggle("mauricevoice", "Cara Maliciosa", true, enemies);
+            UltraVoicePlugin.MannequinVoiceEnabled = CreateEnemyToggle("mannequinvoice", "Maniquí", true, enemies);
+            UltraVoicePlugin.MindflayerVoiceEnabled = CreateEnemyToggle("mindflayervoice", "Azotamentes", true, enemies);
+            UltraVoicePlugin.MirrorReaperVoiceEnabled = CreateEnemyToggle("mirrorreapervoice", "Sesgaespejos", true, enemies);
+            UltraVoicePlugin.PowerAltVoiceEnabled = CreateEnemyToggle("poweraltvoice", "Potestad (Voz alternativa)", true, enemies);
+            UltraVoicePlugin.ProvidenceVoiceEnabled = CreateEnemyToggle("providencevoice", "Providencia", true, enemies);
+            UltraVoicePlugin.SchismVoiceEnabled = CreateEnemyToggle("schismvoice", "Amalgama", true, enemies);
+            UltraVoicePlugin.SentryVoiceEnabled = CreateEnemyToggle("sentryvoice", "Centinela", true, enemies);
+            UltraVoicePlugin.ShopTerminalVoiceEnabled = CreateEnemyToggle("shopterminalvoice", "Terminal (Tienda)", true, enemies);
+            UltraVoicePlugin.SoldierVoiceEnabled = CreateEnemyToggle("soldiervoice", "Soldado", true, enemies);
+            UltraVoicePlugin.StalkerVoiceEnabled = CreateEnemyToggle("stalkervoice", "Acechador", true, enemies);
+            UltraVoicePlugin.StrayVoiceEnabled = CreateEnemyToggle("strayvoice", "Errante", true, enemies);
+            UltraVoicePlugin.StreetcleanerVoiceEnabled = CreateEnemyToggle("streetcleanervoice", "Purificador", true, enemies);*/
+            UltraVoicePlugin.SwordsmachineVoiceEnabled = CreateEnemyToggle("swordsmachinevoice", "Espadachín", true, enemies);
+            /*UltraVoicePlugin.V1VoiceEnabled = CreateEnemyToggle("v1voice", "V1", true, enemies);
 
-            ConfigPanel v1Lines = CreatePanel(enemies, "v1lines", "V1 Line Categories");
+            ConfigPanel v1Lines = CreatePanel(enemies, "v1lines", "Categorías de líneas de V1");
             UltraVoicePlugin.V1LinesPanel = v1Lines;
 
             (string key, string name)[] v1Categories =
             {
-                ("kill", "Kill Lines"),
-                ("multikill", "Multikill Lines"),
-                ("bosskill", "Boss Kill Lines"),
-                ("headshot", "Headshot Lines"),
-                ("airshot", "Airshot Lines"),
-                ("environmental", "Environmental Kill Lines"),
-                ("crushed", "Crushed Lines"),
-                ("ricoshot", "Ricoshot Kill Lines"),
-                ("levelstart", "Level Start Lines"),
-                ("maxstyle", "Max Style Lines"),
-                ("rank", "Level Rank Lines"),
-                ("parry", "Parry Lines"),
-                ("enrage", "Enrage Lines"),
-                ("death", "Death Lines"),
-                ("pickup", "Weapon Pickup Lines"),
-                ("dualwield", "Dual Wield Lines"),
-                ("purchase", "Purchase Lines"),
-                ("skull", "Skull Pickup Lines"),
-                ("checkpoint", "Checkpoint Lines"),
-                ("respawn", "Respawn Lines"),
-                ("secret", "Secret Orb Lines")
+                ("kill", "Tras +MUERTE"),
+                ("multikill", "Tras +MATANZA"),
+                ("bosskill", "Tras muerte de jefe"),
+                ("headshot", "Tras +HEADSHOT"),
+                ("airshot", "Tras +MUERTE AÉREA"),
+                ("environmental", "Tras muerte por ambiente"),
+                ("crushed", "Tras +APLASTADO"),
+                ("ricoshot", "Tras +TELE-TIRO"),
+                ("levelstart", "Al iniciar nivel"),
+                ("maxstyle", "Al alcanzar estilo máximo"),
+                ("rank", "Tras un rango en un nivel"),
+                ("parry", "Tras +DESVÍO"),
+                ("enrage", "Tras +FURIOSO"),
+                ("death", "Al morir"),
+                ("pickup", "Al conseguir un arma"),
+                ("dualwield", "Al conseguir potenciador"),
+                ("purchase", "Al comprar"),
+                ("skull", "Al agarrar cráneo"),
+                ("checkpoint", "Al alcanzar punto de control"),
+                ("respawn", "Al reaparecer"),
+                ("secret", "Al conseguir orbe de alma")
             };
 
             foreach (var (key, name) in v1Categories)
                 UltraVoicePlugin.V1LineToggles[key] = CreateSetting($"v1line_{key}", name, true, v1Lines);
 
             UltraVoicePlugin.V2VoiceEnabled = CreateEnemyToggle("v2voice", "V2", true, enemies);
-            UltraVoicePlugin.VirtueVoiceEnabled = CreateEnemyToggle("virtuevoice", "Virtue", true, enemies);
-            UltraVoicePlugin.WickedVoiceEnabled = CreateEnemyToggle("wickedvoice", "Wicked", true, enemies);
+            UltraVoicePlugin.VirtueVoiceEnabled = CreateEnemyToggle("virtuevoice", "Virtud", true, enemies);
+            UltraVoicePlugin.WickedVoiceEnabled = CreateEnemyToggle("wickedvoice", "Algo maligno", true, enemies);*/
         }
 
         void BuildSubtitleColors()
         {
             ConfigPanel colors = UltraVoicePlugin.SubtitleColorsPanel;
 
-            UltraVoicePlugin.SubtitleColorsEnabled = CreateSetting("subtitlecolorsenabled", "Enable Subtitle Colors", true, colors);
+            UltraVoicePlugin.SubtitleColorsEnabled = CreateSetting("subtitlecolorsenabled", "Activar subtítulos con colores", true, colors);
 
-            ConfigPanel perCharacter = CreatePanel(colors, "charsubtitlecolors", "Character Subtitle Colors");
+            ConfigPanel perCharacter = CreatePanel(colors, "charsubtitlecolors", "Colores de subtítulos de enemigos");
             UltraVoicePlugin.CharacterSubtitleColorsPanel = perCharacter;
 
             (string key, string label)[] subtitleColorCharacters =
             {
-                ("Cerberus", "Cerberus"),
-                ("Deathcatcher", "Deathcatcher"),
-                ("Ferryman", "Ferryman"),
-                ("Geryon", "Geryon"),
-                ("Gutterman", "Gutterman"),
-                ("Guttertank", "Guttertank"),
-                ("HideousMass", "Hideous Mass"),
-                ("Idol", "Idol"),
-                ("Insurrectionist", "Insurrectionist"),
-                ("MaliciousFace", "Malicious Face"),
-                ("Mannequin", "Mannequin"),
-                ("Mindflayer", "Mindflayer"),
-                ("MirrorReaper", "Mirror Reaper"),
-                ("Power", "Power"),
-                ("Providence", "Providence"),
-                ("Sentry", "Sentry"),
-                ("Stalker", "Stalker"),
-                ("ShopTerminal", "Shop Terminal"),
-                ("Streetcleaner", "Streetcleaner"),
-                ("Swordsmachine", "Swordsmachine"),
-                ("V1", "V1"),
+                /*("Cerberus", "Cerbero"),
+                ("Deathcatcher", "Atrapamuertes"),
+                ("Ferryman", "Barquero"),
+                ("Geryon", "Gerión"),
+                ("Gutterman", "Alcantarillero"),
+                ("Guttertank", "Alcantaritanque"),
+                ("HideousMass", "Masa Horrenda"),
+                ("Idol", "Ídolo"),
+                ("Insurrectionist", "Insurrecto"),
+                ("MaliciousFace", "Cara Maliciosa"),
+                ("Mannequin", "Maniquí"),
+                ("Mindflayer", "Azotamentes"),
+                ("MirrorReaper", "Sesgaespejos"),
+                ("Power", "Potestad"),
+                ("Providence", "Providencia"),
+                ("Sentry", "Centinela"),
+                ("Stalker", "Acechador"),
+                ("ShopTerminal", "Terminal (Tienda)"),
+                ("Streetcleaner", "Purificador"),*/
+                ("Swordsmachine", "Espadachín"),
+                /*("V1", "V1"),
                 ("V2", "V2"),
-                ("Virtue", "Virtue"),
-                ("Wicked", "Wicked")
+                ("Virtue", "Virtud"),
+                ("Wicked", "Algo maligno")*/
             };
 
             foreach (var (key, label) in subtitleColorCharacters)
@@ -179,43 +179,43 @@ namespace UltraVoice.Utilities
         {
             ConfigPanel actors = UltraVoicePlugin.ActorPanel;
 
-            UltraVoicePlugin.CerberusVoiceActorField = CreateActorSetting("cerbvoiceactor", "Cerberus", UltraVoicePlugin.CerberusVoiceActor.Mel, actors,
+            /*UltraVoicePlugin.CerberusVoiceActorField = CreateActorSetting("cerbvoiceactor", "Cerbero", UltraVoicePlugin.CerberusVoiceActor.Mel, actors,
                 (UltraVoicePlugin.CerberusVoiceActor.Mel, "Mel"),
                 (UltraVoicePlugin.CerberusVoiceActor.Soil, "Buried Soil"),
-                (UltraVoicePlugin.CerberusVoiceActor.Rotund, "Rotund"));
+                (UltraVoicePlugin.CerberusVoiceActor.Rotund, "Rotund"));*/
 
-            UltraVoicePlugin.EarthmoverVoiceActorField = CreateActorSetting("earthmovervoiceactor", "Earthmover", UltraVoicePlugin.EarthmoverVoiceActor.Rotund, actors,
+            /*UltraVoicePlugin.EarthmoverVoiceActorField = CreateActorSetting("earthmovervoiceactor", "Earthmover", UltraVoicePlugin.EarthmoverVoiceActor.Rotund, actors,
                 (UltraVoicePlugin.EarthmoverVoiceActor.Rotund, "Rotund"),
                 (UltraVoicePlugin.EarthmoverVoiceActor.Tondar, "TondarYZD"),
                 (UltraVoicePlugin.EarthmoverVoiceActor.Megaslash, "Megaslash"));
 
-            UltraVoicePlugin.FerrymanVoiceActorField = CreateActorSetting("ferryvoiceactor", "Ferryman", UltraVoicePlugin.FerrymanVoiceActor.Mel, actors,
+            UltraVoicePlugin.FerrymanVoiceActorField = CreateActorSetting("ferryvoiceactor", "Barquero", UltraVoicePlugin.FerrymanVoiceActor.Mel, actors,
                 (UltraVoicePlugin.FerrymanVoiceActor.Mel, "Mel"),
                 (UltraVoicePlugin.FerrymanVoiceActor.Soil, "Buried Soil"),
                 (UltraVoicePlugin.FerrymanVoiceActor.Nicky, "Nicky"));
 
-            UltraVoicePlugin.GeryonVoiceActorField = CreateActorSetting("geryonvoiceactor", "Geryon", UltraVoicePlugin.GeryonVoiceActor.TheRatmanValinMegaslash, actors,
+            UltraVoicePlugin.GeryonVoiceActorField = CreateActorSetting("geryonvoiceactor", "Gerión", UltraVoicePlugin.GeryonVoiceActor.TheRatmanValinMegaslash, actors,
                 (UltraVoicePlugin.GeryonVoiceActor.TheRatmanValinMegaslash, "TheRatman, Valin, Megalash"),
                 (UltraVoicePlugin.GeryonVoiceActor.Mel, "Mel"));
 
-            UltraVoicePlugin.GuttermanVoiceActorField = CreateActorSetting("gmvoiceactor", "Gutterman", UltraVoicePlugin.GuttermanVoiceActor.Mel, actors,
+            UltraVoicePlugin.GuttermanVoiceActorField = CreateActorSetting("gmvoiceactor", "Alcantarillero", UltraVoicePlugin.GuttermanVoiceActor.Mel, actors,
                 (UltraVoicePlugin.GuttermanVoiceActor.Mel, "Mel"),
                 (UltraVoicePlugin.GuttermanVoiceActor.Lemen, "Lemen"));
 
-            UltraVoicePlugin.GuttertankVoiceActorField = CreateActorSetting("gtvoiceactor", "Guttertank", UltraVoicePlugin.GuttertankVoiceActor.Mel, actors,
+            UltraVoicePlugin.GuttertankVoiceActorField = CreateActorSetting("gtvoiceactor", "Alcantaritanque", UltraVoicePlugin.GuttertankVoiceActor.Mel, actors,
                 (UltraVoicePlugin.GuttertankVoiceActor.Mel, "Mel"),
                 (UltraVoicePlugin.GuttertankVoiceActor.Virchew, "Virchew"));
 
-            UltraVoicePlugin.IdolVoiceActorField = CreateActorSetting("idolvoiceactor", "Idol", UltraVoicePlugin.IdolVoiceActor.Voinvi, actors,
+            UltraVoicePlugin.IdolVoiceActorField = CreateActorSetting("idolvoiceactor", "Ídolo", UltraVoicePlugin.IdolVoiceActor.Voinvi, actors,
                 (UltraVoicePlugin.IdolVoiceActor.Voinvi, "Voinvi"),
                 (UltraVoicePlugin.IdolVoiceActor.Virchew, "Virchew"));
 
-            UltraVoicePlugin.MirrorReaperVoiceActorField = CreateActorSetting("mrvoiceactor", "Mirror Reaper", UltraVoicePlugin.MirrorReaperVoiceActor.Noto, actors,
+            UltraVoicePlugin.MirrorReaperVoiceActorField = CreateActorSetting("mrvoiceactor", "Sesgaespejos", UltraVoicePlugin.MirrorReaperVoiceActor.Noto, actors,
                 (UltraVoicePlugin.MirrorReaperVoiceActor.Noto, "Noto"),
                 (UltraVoicePlugin.MirrorReaperVoiceActor.Rotund, "Rotund"));
 
-            UltraVoicePlugin.PowerVoiceActorField = CreateActorSetting("powervoiceactor", "Power", UltraVoicePlugin.PowerVoiceActor.Random, actors,
-                (UltraVoicePlugin.PowerVoiceActor.Random, "Random"),
+            UltraVoicePlugin.PowerVoiceActorField = CreateActorSetting("powervoiceactor", "Potestad", UltraVoicePlugin.PowerVoiceActor.Random, actors,
+                (UltraVoicePlugin.PowerVoiceActor.Random, "Al azar"),
                 (UltraVoicePlugin.PowerVoiceActor.Cazsu, "Cazsu (Masc)"),
                 (UltraVoicePlugin.PowerVoiceActor.Goober, "Goober (Masc)"),
                 (UltraVoicePlugin.PowerVoiceActor.NotoMasc, "Noto (Masc)"),
@@ -223,17 +223,17 @@ namespace UltraVoice.Utilities
                 (UltraVoicePlugin.PowerVoiceActor.Mel, "Mel (Fem)"),
                 (UltraVoicePlugin.PowerVoiceActor.NotoFem, "Noto (Fem)"));
 
-            ConfigPanel powerPool = CreatePanel(actors, "powervoicepool", "Power Voice Pool");
+            ConfigPanel powerPool = CreatePanel(actors, "powervoicepool", "Banco de voces de Potestad");
             UltraVoicePlugin.PowerVoicePoolPanel = powerPool;
 
             foreach (string actor in UltraVoicePlugin.PowerVoiceOrder)
                 UltraVoicePlugin.PowerVoiceToggles[actor] = CreateSetting($"powervoice_{actor.ToLowerInvariant()}", UltraVoicePlugin.PowerVoiceNames[actor], true, powerPool);
 
-            UltraVoicePlugin.SentryVoiceActorField = CreateActorSetting("svoiceactor", "Sentry", UltraVoicePlugin.SentryVoiceActor.Goober, actors,
+            UltraVoicePlugin.SentryVoiceActorField = CreateActorSetting("svoiceactor", "Centinela", UltraVoicePlugin.SentryVoiceActor.Goober, actors,
                 (UltraVoicePlugin.SentryVoiceActor.Noto, "Noto"),
                 (UltraVoicePlugin.SentryVoiceActor.Goober, "Goober"));
 
-            UltraVoicePlugin.ShopTerminalVoiceActorField = CreateActorSetting("shopterminalvoiceactor", "Shop Terminal", UltraVoicePlugin.ShopTerminalVoiceActor.Bouncy, actors,
+            UltraVoicePlugin.ShopTerminalVoiceActorField = CreateActorSetting("shopterminalvoiceactor", "Terminal (Tienda)", UltraVoicePlugin.ShopTerminalVoiceActor.Bouncy, actors,
                 (UltraVoicePlugin.ShopTerminalVoiceActor.Bouncy, "Bouncy"),
                 (UltraVoicePlugin.ShopTerminalVoiceActor.Goober, "Goober"));
 
@@ -242,10 +242,10 @@ namespace UltraVoice.Utilities
                 (UltraVoicePlugin.SwordsmachineVoiceActor.Noto, "Noto"),
                 (UltraVoicePlugin.SwordsmachineVoiceActor.Soil, "Buried Soil"));*/
 
-            UltraVoicePlugin.SwordsmachineVoiceActorField = CreateActorSetting("smvoiceactor", "Swordsmachine", UltraVoicePlugin.SwordsmachineVoiceActor.EnderGear, actors,
+            UltraVoicePlugin.SwordsmachineVoiceActorField = CreateActorSetting("smvoiceactor", "Espadachín", UltraVoicePlugin.SwordsmachineVoiceActor.EnderGear, actors,
                 (UltraVoicePlugin.SwordsmachineVoiceActor.EnderGear, "EnderGear"));
 
-            UltraVoicePlugin.V1VoiceActorField = CreateActorSetting("v1voiceactor", "V1", UltraVoicePlugin.V1VoiceActor.HashCap, actors,
+            /*UltraVoicePlugin.V1VoiceActorField = CreateActorSetting("v1voiceactor", "V1", UltraVoicePlugin.V1VoiceActor.HashCap, actors,
                 (UltraVoicePlugin.V1VoiceActor.Cyberlord, "Cyberlord (Masc)"),
                 (UltraVoicePlugin.V1VoiceActor.Noto, "Noto (Fem)"),
                 (UltraVoicePlugin.V1VoiceActor.HashCap, "HashCap (Masc)"));
@@ -256,51 +256,51 @@ namespace UltraVoice.Utilities
                 (UltraVoicePlugin.V2VoiceActor.Ruby, "Ruby (Fem)"),
                 (UltraVoicePlugin.V2VoiceActor.Cazsu, "Cazsu (Masc)"));
 
-            UltraVoicePlugin.VirtueVoiceActorField = CreateActorSetting("virtuevoiceactor", "Virtue", UltraVoicePlugin.VirtueVoiceActor.Noto, actors,
+            UltraVoicePlugin.VirtueVoiceActorField = CreateActorSetting("virtuevoiceactor", "Virtud", UltraVoicePlugin.VirtueVoiceActor.Noto, actors,
                 (UltraVoicePlugin.VirtueVoiceActor.Noto, "Noto"),
-                (UltraVoicePlugin.VirtueVoiceActor.Virchew, "Virchew"));
+                (UltraVoicePlugin.VirtueVoiceActor.Virchew, "Virchew"));*/
         }
 
         void BuildVolumes()
         {
             ConfigPanel volumes = UltraVoicePlugin.VolumePanel;
 
-            UltraVoicePlugin.MasterVolumeField = CreateSlider(volumes, "mastervolume", "Master Voice Volume", 100f, 0f, 200f, 0);
+            UltraVoicePlugin.MasterVolumeField = CreateSlider(volumes, "mastervolume", "Volumen principal", 100f, 0f, 200f, 0);
 
-            ConfigPanel enemyVolumes = CreatePanel(volumes, "enemyvolumes", "Enemy Volumes");
+            ConfigPanel enemyVolumes = CreatePanel(volumes, "enemyvolumes", "Volúmenes de enemigos");
             UltraVoicePlugin.EnemyVolumePanel = enemyVolumes;
 
             (string key, string displayName, BoolField toggle)[] volumeEnemies =
             {
-                ("Cerberus", "Cerberus", UltraVoicePlugin.CerberusVoiceEnabled),
-                ("Earthmover", "Earthmover", UltraVoicePlugin.EarthmoverVoiceEnabled),
-                ("Ferryman", "Ferryman", UltraVoicePlugin.FerrymanVoiceEnabled),
-                ("Filth", "Filth", UltraVoicePlugin.FilthVoiceEnabled),
-                ("Geryon", "Geryon", UltraVoicePlugin.GeryonVoiceEnabled),
-                ("Gutterman", "Gutterman", UltraVoicePlugin.GuttermanVoiceEnabled),
-                ("Guttertank", "Guttertank", UltraVoicePlugin.GuttertankVoiceEnabled),
-                ("HideousMass", "Hideous Mass", UltraVoicePlugin.MassVoiceEnabled),
-                ("Idol", "Idol", UltraVoicePlugin.IdolVoiceEnabled),
-                ("Insurrectionist", "Insurrectionist", UltraVoicePlugin.InsurrectionistVoiceEnabled),
-                ("Leviathan", "Leviathan", UltraVoicePlugin.LeviathanVoiceEnabled),
-                ("MaliciousFace", "Malicious Face", UltraVoicePlugin.MauriceVoiceEnabled),
-                ("Mannequin", "Mannequin", UltraVoicePlugin.MannequinVoiceEnabled),
-                ("Mindflayer", "Mindflayer", UltraVoicePlugin.MindflayerVoiceEnabled),
-                ("MirrorReaper", "Mirror Reaper", UltraVoicePlugin.MirrorReaperVoiceEnabled),
-                ("PowerAlt", "Power Alt", UltraVoicePlugin.PowerAltVoiceEnabled),
-                ("Providence", "Providence", UltraVoicePlugin.ProvidenceVoiceEnabled),
-                ("Schism", "Schism", UltraVoicePlugin.SchismVoiceEnabled),
-                ("Sentry", "Sentry", UltraVoicePlugin.SentryVoiceEnabled),
-                ("ShopTerminal", "Shop Terminal", UltraVoicePlugin.ShopTerminalVoiceEnabled),
-                ("Soldier", "Soldier", UltraVoicePlugin.SoldierVoiceEnabled),
-                ("Stalker", "Stalker", UltraVoicePlugin.StalkerVoiceEnabled),
-                ("Stray", "Stray", UltraVoicePlugin.StrayVoiceEnabled),
-                ("Streetcleaner", "Streetcleaner", UltraVoicePlugin.StreetcleanerVoiceEnabled),
-                ("Swordsmachine", "Swordsmachine", UltraVoicePlugin.SwordsmachineVoiceEnabled),
-                ("V1", "V1", UltraVoicePlugin.V1VoiceEnabled),
+                /*("Cerberus", "Cerbero", UltraVoicePlugin.CerberusVoiceEnabled),
+                ("Earthmover", "Devastamundos", UltraVoicePlugin.EarthmoverVoiceEnabled),
+                ("Ferryman", "Barquero", UltraVoicePlugin.FerrymanVoiceEnabled),
+                ("Filth", "Inmundo", UltraVoicePlugin.FilthVoiceEnabled),
+                ("Geryon", "Gerión", UltraVoicePlugin.GeryonVoiceEnabled),
+                ("Gutterman", "Alcantarillero", UltraVoicePlugin.GuttermanVoiceEnabled),
+                ("Guttertank", "Alcantaritanque", UltraVoicePlugin.GuttertankVoiceEnabled),
+                ("HideousMass", "Masa Horrenda", UltraVoicePlugin.MassVoiceEnabled),
+                ("Idol", "Ídolo", UltraVoicePlugin.IdolVoiceEnabled),
+                ("Insurrectionist", "Insurrecto", UltraVoicePlugin.InsurrectionistVoiceEnabled),
+                ("Leviathan", "Leviatán", UltraVoicePlugin.LeviathanVoiceEnabled),
+                ("MaliciousFace", "Cara Maliciosa", UltraVoicePlugin.MauriceVoiceEnabled),
+                ("Mannequin", "Maniquí", UltraVoicePlugin.MannequinVoiceEnabled),
+                ("Mindflayer", "Azotamentes", UltraVoicePlugin.MindflayerVoiceEnabled),
+                ("MirrorReaper", "Sesgaespejos", UltraVoicePlugin.MirrorReaperVoiceEnabled),
+                ("PowerAlt", "Potestad (Voz alternativa)", UltraVoicePlugin.PowerAltVoiceEnabled),
+                ("Providence", "Providencia", UltraVoicePlugin.ProvidenceVoiceEnabled),
+                ("Schism", "Amalgama", UltraVoicePlugin.SchismVoiceEnabled),
+                ("Sentry", "Centinela", UltraVoicePlugin.SentryVoiceEnabled),
+                ("ShopTerminal", "Terminal (Tienda)", UltraVoicePlugin.ShopTerminalVoiceEnabled),
+                ("Soldier", "Soldado", UltraVoicePlugin.SoldierVoiceEnabled),
+                ("Stalker", "Acechador", UltraVoicePlugin.StalkerVoiceEnabled),
+                ("Stray", "Errante", UltraVoicePlugin.StrayVoiceEnabled),
+                ("Streetcleaner", "Purificador", UltraVoicePlugin.StreetcleanerVoiceEnabled),*/
+                ("Swordsmachine", "Espadachín", UltraVoicePlugin.SwordsmachineVoiceEnabled),
+                /*("V1", "V1", UltraVoicePlugin.V1VoiceEnabled),
                 ("V2", "V2", UltraVoicePlugin.V2VoiceEnabled),
-                ("Virtue", "Virtue", UltraVoicePlugin.VirtueVoiceEnabled),
-                ("Wicked", "Wicked", UltraVoicePlugin.WickedVoiceEnabled)
+                ("Virtue", "Virtud", UltraVoicePlugin.VirtueVoiceEnabled),
+                ("Wicked", "Algo maligno", UltraVoicePlugin.WickedVoiceEnabled)*/
             };
 
             foreach (var (key, displayName, toggle) in volumeEnemies)
