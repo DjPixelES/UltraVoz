@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using UnityEngine;
 using UltraVoice.Utilities;
 
@@ -12,10 +12,10 @@ namespace UltraVoice.Characters
 
         public static void LoadVoiceLines(BepInEx.Logging.ManualLogSource logger)
         {
-            ChatterClips = UltraVoicePlugin.LoadClips("Filth.CFanim.fil_Chatter{0}.wav", 3);
+            ChatterClips = UltraVoicePlugin.LoadClips("Filth.FilthVA.fil_Chatter{0}.wav", 3);
 
-            AttackClip = UltraVoicePlugin.LoadClip("Filth.CFanim.fil_Attack.wav");
-            DeathClip = UltraVoicePlugin.LoadClip("Filth.CFanim.fil_Death.wav");
+            AttackClip = UltraVoicePlugin.LoadClip("Filth.FilthVA.fil_Attack.wav");
+            DeathClip = UltraVoicePlugin.LoadClip("Filth.FilthVA.fil_Death.wav");
 
             logger.LogInfo("Filth voice lines loaded successfully!");
         }
