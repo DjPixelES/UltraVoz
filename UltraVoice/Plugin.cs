@@ -272,8 +272,9 @@ namespace UltraVoice
 
         public enum GeryonVoiceActor
         {
-            TheRatmanValinMegaslash,
-            Mel
+            GeryonVA
+            /* TheRatmanValinMegaslash,
+            Mel */
         }
 
         public enum PowerVoiceActor
