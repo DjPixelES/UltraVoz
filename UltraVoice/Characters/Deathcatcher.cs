@@ -22,7 +22,7 @@ namespace UltraVoice.Characters
 
         public static void LoadVoiceLines(BepInEx.Logging.ManualLogSource logger)
         {
-            ReviveClips = UltraVoicePlugin.LoadClips("Deathcatcher.VAACTOR.dc_Revive{0}.wav", 6);
+            ReviveClips = UltraVoicePlugin.LoadClips("Deathcatcher.DeathcatcherVA.dc_Revive{0}.wav", 6);
 
             logger.LogInfo("Deathcatcher voice lines loaded successfully!");
         }
