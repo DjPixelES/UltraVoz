@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using UnityEngine;
 using System.Collections;
 using UltraVoice.Utilities;
@@ -48,28 +48,37 @@ namespace UltraVoice.Characters
             "СУКИН СЫН!"
         };
 
-        public static AudioClip[] UseGuttermanClips(AudioClip[] melClips, AudioClip[] lemenClips)
+#region PROCEDIMIENTOS QUE SELECCIONAN LOS ARCHIVOS ORIGINALES
+        /* public static AudioClip[] UseGuttermanClips(AudioClip[] melClips, AudioClip[] lemenClips)
         {
             return UltraVoicePlugin.GuttermanVoiceActorField != null && UltraVoicePlugin.GuttermanVoiceActorField.value == UltraVoicePlugin.GuttermanVoiceActor.Lemen
                 ? lemenClips
                 : melClips;
+        } */
+#endregion
+
+#region PROCEDIMIENTOS QUE SELECCIONAN LOS ARCHIVOS NUEVOS
+        public static AudioClip[] UseGuttermanClips(AudioClip[] guttermanClips)
+        {
+            return guttermanClips;
         }
+#endregion
 
         public static void LoadVoiceLines(BepInEx.Logging.ManualLogSource logger)
         {
-            SpawnClips = UltraVoicePlugin.LoadClips("Gutterman.Mel.gm_Spawn{0}.wav", 6);
-            PunchClips = UltraVoicePlugin.LoadClips("Gutterman.Mel.gm_Punch{0}.wav", 3);
-            ShieldBreakClips = UltraVoicePlugin.LoadClips("Gutterman.Mel.gm_GuardBreak{0}.wav", 3);
-            EnrageClips = UltraVoicePlugin.LoadClips("Gutterman.Mel.gm_Enrage{0}.wav", 5);
-            DeathClips = UltraVoicePlugin.LoadClips("Gutterman.Mel.gm_Death{0}.wav", 3);
-            ParryClips = UltraVoicePlugin.LoadClips("Gutterman.Mel.gm_Parry{0}.wav", 3);
+            SpawnClips = UltraVoicePlugin.LoadClips("Gutterman.GuttermanVA.gm_Spawn{0}.wav", 6);
+            PunchClips = UltraVoicePlugin.LoadClips("Gutterman.GuttermanVA.gm_Punch{0}.wav", 3);
+            ShieldBreakClips = UltraVoicePlugin.LoadClips("Gutterman.GuttermanVA.gm_GuardBreak{0}.wav", 3);
+            EnrageClips = UltraVoicePlugin.LoadClips("Gutterman.GuttermanVA.gm_Enrage{0}.wav", 5);
+            DeathClips = UltraVoicePlugin.LoadClips("Gutterman.GuttermanVA.gm_Death{0}.wav", 3);
+            ParryClips = UltraVoicePlugin.LoadClips("Gutterman.GuttermanVA.gm_Parry{0}.wav", 3);
 
-            SpawnClipsLemen = UltraVoicePlugin.LoadClips("Gutterman.Lemen.gm_Spawn{0}.wav", 6);
+            /* SpawnClipsLemen = UltraVoicePlugin.LoadClips("Gutterman.Lemen.gm_Spawn{0}.wav", 6);
             PunchClipsLemen = UltraVoicePlugin.LoadClips("Gutterman.Lemen.gm_Punch{0}.wav", 3);
             ShieldBreakClipsLemen = UltraVoicePlugin.LoadClips("Gutterman.Lemen.gm_GuardBreak{0}.wav", 3);
             EnrageClipsLemen = UltraVoicePlugin.LoadClips("Gutterman.Lemen.gm_Enrage{0}.wav", 5);
             DeathClipsLemen = UltraVoicePlugin.LoadClips("Gutterman.Lemen.gm_Death{0}.wav", 3);
-            ParryClipsLemen = UltraVoicePlugin.LoadClips("Gutterman.Lemen.gm_Parry{0}.wav", 3);
+            ParryClipsLemen = UltraVoicePlugin.LoadClips("Gutterman.Lemen.gm_Parry{0}.wav", 3); */
 
             logger.LogInfo("Gutterman voice lines loaded successfully!");
         }
@@ -87,7 +96,7 @@ namespace UltraVoice.Characters
             VoiceManager.enemySpawnTimes[__instance] = Time.time;
 
             VoiceManager.PlayRandomVoice(__instance, "Gutterman",
-                GuttermanCharacter.UseGuttermanClips(GuttermanCharacter.SpawnClips, GuttermanCharacter.SpawnClipsLemen),
+                GuttermanCharacter.UseGuttermanClips(GuttermanCharacter.SpawnClips),
                 GuttermanCharacter.SpawnSubs,
                 false,
                 randomPitch: true
@@ -104,14 +113,14 @@ namespace UltraVoice.Characters
 
             if (__instance.enraged)
                 VoiceManager.PlayRandomVoice(__instance, "Gutterman",
-                    GuttermanCharacter.UseGuttermanClips(GuttermanCharacter.EnrageClips, GuttermanCharacter.EnrageClipsLemen),
+                    GuttermanCharacter.UseGuttermanClips(GuttermanCharacter.EnrageClips),
                     GuttermanCharacter.EnrageSubs,
                     true,
                     randomPitch: true
                 );
             else
                 VoiceManager.PlayRandomVoice(__instance, "Gutterman",
-                    GuttermanCharacter.UseGuttermanClips(GuttermanCharacter.ShieldBreakClips, GuttermanCharacter.ShieldBreakClipsLemen),
+                    GuttermanCharacter.UseGuttermanClips(GuttermanCharacter.ShieldBreakClips),
                     GuttermanCharacter.ShieldBreakSubs,
                     true,
                     randomPitch: true
@@ -127,7 +136,7 @@ namespace UltraVoice.Characters
             if (!UltraVoicePlugin.GuttermanVoiceEnabled.value) return;
 
             VoiceManager.PlayRandomVoice(__instance, "Gutterman",
-                GuttermanCharacter.UseGuttermanClips(GuttermanCharacter.DeathClips, GuttermanCharacter.DeathClipsLemen),
+                GuttermanCharacter.UseGuttermanClips(GuttermanCharacter.DeathClips),
                 null,
                 true,
                 randomPitch: true
@@ -146,7 +155,7 @@ namespace UltraVoice.Characters
                 return;
 
             VoiceManager.PlayRandomVoice(__instance, "Gutterman",
-                GuttermanCharacter.UseGuttermanClips(GuttermanCharacter.ParryClips, GuttermanCharacter.ParryClipsLemen),
+                GuttermanCharacter.UseGuttermanClips(GuttermanCharacter.ParryClips),
                 null,
                 true,
                 randomPitch: true
@@ -162,7 +171,7 @@ namespace UltraVoice.Characters
             if (!UltraVoicePlugin.GuttermanVoiceEnabled.value) return;
 
             VoiceManager.PlayRandomVoice(__instance, "Gutterman",
-                GuttermanCharacter.UseGuttermanClips(GuttermanCharacter.PunchClips, GuttermanCharacter.PunchClipsLemen),
+                GuttermanCharacter.UseGuttermanClips(GuttermanCharacter.PunchClips),
                 null,
                 false,
                 randomPitch: true
