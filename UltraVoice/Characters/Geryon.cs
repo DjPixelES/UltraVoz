@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using System.Collections;
 using UltraVoice.Utilities;
 using UnityEngine;
@@ -64,31 +64,76 @@ namespace UltraVoice.Characters
 
         public static void LoadVoiceLines(BepInEx.Logging.ManualLogSource logger)
         {
-            IntroClip = UltraVoicePlugin.LoadClip("Geryon.TheRatman_Valin_Megaslash.ger_Intro.wav");
-            IntroClipMel = UltraVoicePlugin.LoadClip("Geryon.Mel.ger_Intro.wav");
-            RestartClip = UltraVoicePlugin.LoadClip("Geryon.TheRatman_Valin_Megaslash.ger_Respawn.wav");
-            RestartClipMel = UltraVoicePlugin.LoadClip("Geryon.Mel.ger_Respawn.wav");
-            EnrageClip = UltraVoicePlugin.LoadClip("Geryon.TheRatman_Valin_Megaslash.ger_Enrage.wav");
-            EnrageClipMel = UltraVoicePlugin.LoadClip("Geryon.Mel.ger_Enrage.wav");
-            DeathClip = UltraVoicePlugin.LoadClip("Geryon.TheRatman_Valin_Megaslash.ger_Death.wav");
-            DeathClipMel = UltraVoicePlugin.LoadClip("Geryon.Mel.ger_Death.wav");
-            BigPainClip = UltraVoicePlugin.LoadClip("Geryon.TheRatman_Valin_Megaslash.ger_BigPain.wav");
-            BigPainClipMel = UltraVoicePlugin.LoadClip("Geryon.Mel.ger_BigPain.wav");
-            RecoverClip = UltraVoicePlugin.LoadClip("Geryon.TheRatman_Valin_Megaslash.ger_Recover.wav");
-            RecoverClipMel = UltraVoicePlugin.LoadClip("Geryon.Mel.ger_Recover.wav");
+            IntroClip = UltraVoicePlugin.LoadClip("Geryon.GeryonVA.ger_Intro.wav");
+            RestartClip = UltraVoicePlugin.LoadClip("Geryon.GeryonVA.ger_Respawn.wav");
+            EnrageClip = UltraVoicePlugin.LoadClip("Geryon.GeryonVA.ger_Enrage.wav");
+            DeathClip = UltraVoicePlugin.LoadClip("Geryon.GeryonVA.ger_Death.wav");
+            BigPainClip = UltraVoicePlugin.LoadClip("Geryon.GeryonVA.ger_BigPain.wav");
+            RecoverClip = UltraVoicePlugin.LoadClip("Geryon.GeryonVA.ger_Recover.wav");
 
-            ChatterClips = UltraVoicePlugin.LoadClips("Geryon.TheRatman_Valin_Megaslash.ger_Chatter{0}.wav", 9);
-            ChatterClipsMel = UltraVoicePlugin.LoadClips("Geryon.Mel.ger_Chatter{0}.wav", 9);
-            OverheatClips = UltraVoicePlugin.LoadClips("Geryon.TheRatman_Valin_Megaslash.ger_Overheat{0}.wav", 3);
-            OverheatClipsMel = UltraVoicePlugin.LoadClips("Geryon.Mel.ger_Overheat{0}.wav", 3);
+            /* IntroClipMel = UltraVoicePlugin.LoadClip("Geryon.Mel.ger_Intro.wav");
+            RestartClipMel = UltraVoicePlugin.LoadClip("Geryon.Mel.ger_Respawn.wav");
+            EnrageClipMel = UltraVoicePlugin.LoadClip("Geryon.Mel.ger_Enrage.wav");
+            DeathClipMel = UltraVoicePlugin.LoadClip("Geryon.Mel.ger_Death.wav");
+            BigPainClipMel = UltraVoicePlugin.LoadClip("Geryon.Mel.ger_BigPain.wav");
+            RecoverClipMel = UltraVoicePlugin.LoadClip("Geryon.Mel.ger_Recover.wav"); */
+
+            ChatterClips = UltraVoicePlugin.LoadClips("Geryon.GeryonVA.ger_Chatter{0}.wav", 9);
+            OverheatClips = UltraVoicePlugin.LoadClips("Geryon.GeryonVA.ger_Overheat{0}.wav", 3);
+
+            /* ChatterClipsMel = UltraVoicePlugin.LoadClips("Geryon.Mel.ger_Chatter{0}.wav", 9);
+            OverheatClipsMel = UltraVoicePlugin.LoadClips("Geryon.Mel.ger_Overheat{0}.wav", 3); */
 
             logger.LogInfo("Geryon voice lines loaded successfully!");
         }
 
-        public static bool UsingMel =>
+        public static bool UsingGeryonVA =>
             UltraVoicePlugin.GeryonVoiceActorField != null
-            && UltraVoicePlugin.GeryonVoiceActorField.value == UltraVoicePlugin.GeryonVoiceActor.Mel;
+            && UltraVoicePlugin.GeryonVoiceActorField.value == UltraVoicePlugin.GeryonVoiceActor.GeryonVA;
 
+#region PROCEDIMIENTOS QUE SELECCIONAN LOS ARCHIVOS NUEVOS
+        public static AudioClip[] UseGeryonClips(AudioClip[] geryonVAClips)
+        {
+            return geryonVAClips;
+        }
+
+        public static AudioClip UseGeryonClip(AudioClip geryonVAClip)
+        {
+            return geryonVAClip;
+        }
+
+        public static void PlayScriptedLine(Geryon geryon, AudioClip clip, string firstSub, Color? firstColor, bool interrupt, float startDelay, params (float geryonVADelay, string text, Color? color)[] followUps)
+        {
+            UltraVoicePlugin.Instance.StartCoroutine(Routine());
+
+            IEnumerator Routine()
+            {
+                if (startDelay > 0f)
+                    yield return new WaitForSeconds(startDelay);
+
+                if (geryon == null || !geryon.active)
+                    yield break;
+
+                var src = VoiceManager.CreateVoiceSource(geryon, "Geryon", clip, firstSub, interrupt, firstColor, spatialBlend: 0f);
+
+                if (src == null)
+                    yield break;
+
+                foreach (var (geryonVADelay, text, color) in followUps)
+                {
+                    yield return new WaitForSeconds(geryonVADelay);
+
+                    if (geryon == null || !geryon.active || !src)
+                        yield break;
+
+                    VoiceManager.ShowSubtitle(text, src, color);
+                }
+            }
+        }
+#endregion
+
+#region PROCEDIMIENTOS QUE SELECCIONAN LOS ARCHIVOS ORIGINALES
+/*
         public static AudioClip[] UseGeryonClips(AudioClip[] trioClips, AudioClip[] melClips)
         {
             return UsingMel ? melClips : trioClips;
@@ -127,6 +172,9 @@ namespace UltraVoice.Characters
                 }
             }
         }
+*/
+#endregion
+
     }
 
     [HarmonyPatch(typeof(Geryon), "Start")]
@@ -143,14 +191,14 @@ namespace UltraVoice.Characters
             VoiceManager.enemySpawnTimes[__instance] = Time.time;
 
             if (!GeryonCharacter.RestartedFight)
-                GeryonCharacter.PlayScriptedLine(__instance, GeryonCharacter.UseGeryonClip(GeryonCharacter.IntroClip, GeryonCharacter.IntroClipMel),
+                GeryonCharacter.PlayScriptedLine(__instance, GeryonCharacter.UseGeryonClip(GeryonCharacter.IntroClip),
                     "FOOLISH...", GeryonCharacter.RetributionColor, false, 0f,
                     (1.25f, 1.3f, "OR BRAVE?", GeryonCharacter.DissonanceColor),
                     (1.5f, 1.55f, "IT MATTERS NOT...", GeryonCharacter.AbsolutionColor),
                     (1.7f, 1.76f, "FOR WE SHALL STRIKE YOU DOWN!", null)
                 );
             else
-                GeryonCharacter.PlayScriptedLine(__instance, GeryonCharacter.UseGeryonClip(GeryonCharacter.RestartClip, GeryonCharacter.RestartClipMel),
+                GeryonCharacter.PlayScriptedLine(__instance, GeryonCharacter.UseGeryonClip(GeryonCharacter.RestartClip),
                     "IT REAPPEARS...", GeryonCharacter.AbsolutionColor, false, 0f,
                     (1.8f, 2.04f, "IT WANTS MORE?", GeryonCharacter.DissonanceColor),
                     (1.4f, 1.59f, "THEN MORE IT SHALL RECEIVE!", GeryonCharacter.RetributionColor)
@@ -184,14 +232,14 @@ namespace UltraVoice.Characters
             VoiceManager.CreateVoiceSource(
                 __instance,
                 "Geryon",
-                GeryonCharacter.UseGeryonClip(GeryonCharacter.BigPainClip, GeryonCharacter.BigPainClipMel),
+                GeryonCharacter.UseGeryonClip(GeryonCharacter.BigPainClip),
                 null,
                 true,
                 spatialBlend: 0f
             );
 
             VoiceManager.PlayRandomVoiceDelayed(1f, __instance, "Geryon",
-                GeryonCharacter.UseGeryonClips(GeryonCharacter.OverheatClips, GeryonCharacter.OverheatClipsMel),
+                GeryonCharacter.UseGeryonClips(GeryonCharacter.OverheatClips),
                 GeryonCharacter.OverheatSubs,
                 interrupt: true,
                 spatialBlend: 0f
@@ -219,15 +267,15 @@ namespace UltraVoice.Characters
             if (Random.Range(0f, 1f) >= 0.75f)
                 return;
 
-            if (GeryonCharacter.UseGeryonClips(GeryonCharacter.ChatterClips, GeryonCharacter.ChatterClipsMel) == null || GeryonCharacter.UseGeryonClips(GeryonCharacter.ChatterClips, GeryonCharacter.ChatterClipsMel).Length == 0)
+            if (GeryonCharacter.UseGeryonClips(GeryonCharacter.ChatterClips) == null || GeryonCharacter.UseGeryonClips(GeryonCharacter.ChatterClips).Length == 0)
                 return;
 
-            int i = Random.Range(0, GeryonCharacter.UseGeryonClips(GeryonCharacter.ChatterClips, GeryonCharacter.ChatterClipsMel).Length);
+            int i = Random.Range(0, GeryonCharacter.UseGeryonClips(GeryonCharacter.ChatterClips).Length);
 
             VoiceManager.CreateVoiceSource(
                 __instance,
                 "Geryon",
-                GeryonCharacter.UseGeryonClips(GeryonCharacter.ChatterClips, GeryonCharacter.ChatterClipsMel)[i],
+                GeryonCharacter.UseGeryonClips(GeryonCharacter.ChatterClips)[i],
                 i < GeryonCharacter.ChatterSubs.Length ? GeryonCharacter.ChatterSubs[i] : null,
                 subtitleColor: i < GeryonCharacter.ChatterColors.Length ? GeryonCharacter.ChatterColors[i] : (Color?)null,
                 spatialBlend: 0f
@@ -261,7 +309,7 @@ namespace UltraVoice.Characters
                 VoiceManager.CreateVoiceSource(
                     geryon.GetComponent(typeof(Animator)),
                     "Geryon",
-                    GeryonCharacter.UseGeryonClip(GeryonCharacter.DeathClip, GeryonCharacter.DeathClipMel),
+                    GeryonCharacter.UseGeryonClip(GeryonCharacter.DeathClip),
                     null,
                     true,
                     spatialBlend: 0f
@@ -281,7 +329,7 @@ namespace UltraVoice.Characters
             VoiceManager.CreateVoiceSource(
                 __instance,
                 "Geryon",
-                GeryonCharacter.UseGeryonClip(GeryonCharacter.BigPainClip, GeryonCharacter.BigPainClipMel),
+                GeryonCharacter.UseGeryonClip(GeryonCharacter.BigPainClip),
                 null,
                 true,
                 spatialBlend: 0f
@@ -300,7 +348,7 @@ namespace UltraVoice.Characters
             VoiceManager.CreateVoiceSource(
                 __instance,
                 "Geryon",
-                GeryonCharacter.UseGeryonClip(GeryonCharacter.RecoverClip, GeryonCharacter.RecoverClipMel),
+                GeryonCharacter.UseGeryonClip(GeryonCharacter.RecoverClip),
                 null,
                 true,
                 spatialBlend: 0f
@@ -311,7 +359,7 @@ namespace UltraVoice.Characters
 
             GeryonCharacter.EnrageLinePlayed = true;
 
-            GeryonCharacter.PlayScriptedLine(__instance, GeryonCharacter.UseGeryonClip(GeryonCharacter.EnrageClip, GeryonCharacter.EnrageClipMel),
+            GeryonCharacter.PlayScriptedLine(__instance, GeryonCharacter.UseGeryonClip(GeryonCharacter.EnrageClip),
                 "INSUFFERABLE...", GeryonCharacter.RetributionColor, true, 0.75f,
                 (1.9f, 1.39f, "INFURIATING!", GeryonCharacter.RetributionColor),
                 (2.3f, 1.69f, "DIE!", GeryonCharacter.RetributionColor)
