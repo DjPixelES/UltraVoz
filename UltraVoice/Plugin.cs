@@ -199,8 +199,9 @@ namespace UltraVoice
 
         public enum GuttertankVoiceActor
         {
-            Mel,
-            Virchew
+            GuttertankVA
+            /* Mel,
+            Virchew */
         }
 
         public enum GuttermanVoiceActor
