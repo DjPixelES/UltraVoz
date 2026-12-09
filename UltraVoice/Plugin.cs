@@ -211,9 +211,10 @@ namespace UltraVoice
 
         public enum CerberusVoiceActor
         {
-            Mel,
+            CerberusVA
+            /* Mel,
             Soil,
-            Rotund
+            Rotund */
         }
 
         public enum FerrymanVoiceActor
