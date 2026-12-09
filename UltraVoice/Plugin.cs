@@ -205,8 +205,9 @@ namespace UltraVoice
 
         public enum GuttermanVoiceActor
         {
-            Mel,
-            Lemen
+            GuttermanVA
+            /* Mel,
+            Lemen */
         }
 
         public enum CerberusVoiceActor
