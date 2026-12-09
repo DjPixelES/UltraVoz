@@ -262,10 +262,10 @@ namespace UltraVoice
 
         public enum EarthmoverVoiceActor
         {
-            VAActor
-            //Rotund,
-            //Tondar,
-            //Megaslash
+            EarthmoverVA
+            /* Rotund,
+            Tondar,
+            Megaslash */
         }
 
         public enum GeryonVoiceActor
