@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -44,8 +44,34 @@ namespace UltraVoice.Characters
         public static UltraVoicePlugin.EarthmoverVoiceActor CurrentActor =>
             UltraVoicePlugin.EarthmoverVoiceActorField != null
                 ? UltraVoicePlugin.EarthmoverVoiceActorField.value
-                : UltraVoicePlugin.EarthmoverVoiceActor.Rotund;
+                : UltraVoicePlugin.EarthmoverVoiceActor.VAActor;
 
+#region PROCEDIMIENTOS QUE SELECCIONAN LOS ARCHIVOS NUEVOS
+        public static AudioClip UseEarthmoverClip(AudioClip vaactorClip)
+        {
+            switch (CurrentActor)
+            {
+                case UltraVoicePlugin.EarthmoverVoiceActor.VAActor:
+                    return vaactorClip;
+                default:
+                    return vaactorClip;
+            }
+        }
+
+        public static float UseEarthmoverDelay(float vaactorDelay)
+        {
+            switch (CurrentActor)
+            {
+                case UltraVoicePlugin.EarthmoverVoiceActor.VAActor:
+                    return vaactorDelay;
+                default:
+                    return vaactorDelay;
+            }
+        }
+#endregion
+
+/*
+#region PROCEDIMIENTOS QUE SELECCIONAN LOS ARCHIVOS ORIGINALES
         public static AudioClip UseEarthmoverClip(AudioClip rotundClip, AudioClip tondarClip, AudioClip megaslashClip)
         {
             switch (CurrentActor)
@@ -71,6 +97,8 @@ namespace UltraVoice.Characters
                     return rotundDelay;
             }
         }
+#endregion
+*/
 
         public const string EarthmoverSceneName = "6e981b1865c649749a610aafc471e198";
 
@@ -97,7 +125,7 @@ namespace UltraVoice.Characters
 
             IntroPlayed = true;
 
-            PlayAnnouncement(3f, "Earthmover_Intro", UseEarthmoverClip(IntroClip, IntroClipTondar, IntroClipMegaslash),
+            PlayAnnouncement(3f, "Earthmover_Intro", UseEarthmoverClip(IntroClip),
                 "HIGH-PRIORITY TARGET DETECTED",
                 (2.15f, 2.55f, 2.9f, "READYING WEAPONS")
             );
@@ -119,7 +147,7 @@ namespace UltraVoice.Characters
             BloodFloodClip = UltraVoicePlugin.LoadClip("Earthmover.Rotund.em_BloodFlood.wav");
             BrainBattleClip = UltraVoicePlugin.LoadClip("Earthmover.Rotund.em_BrainBattle.wav");
             BrainKilledClip = UltraVoicePlugin.LoadClip("Earthmover.Rotund.em_BrainKilled.wav");
-
+            /*
             IntroClipTondar = UltraVoicePlugin.LoadClip("Earthmover.Tondar.em_Intro.wav");
             ShootClipTondar = UltraVoicePlugin.LoadClip("Earthmover.Tondar.em_Shoot.wav");
             DeathClipTondar = UltraVoicePlugin.LoadClip("Earthmover.Tondar.em_Death.wav");
@@ -139,7 +167,7 @@ namespace UltraVoice.Characters
             BloodFloodClipMegaslash = UltraVoicePlugin.LoadClip("Earthmover.Megaslash.em_BloodFlood.wav");
             BrainBattleClipMegaslash = UltraVoicePlugin.LoadClip("Earthmover.Megaslash.em_BrainBattle.wav");
             BrainKilledClipMegaslash = UltraVoicePlugin.LoadClip("Earthmover.Megaslash.em_BrainKilled.wav");
-
+            */
             logger.LogInfo("Earthmover voice lines loaded successfully!");
         }
 
@@ -148,7 +176,7 @@ namespace UltraVoice.Characters
             if (!VoiceManager.CheckEventCooldown("Earthmover_Shoot", 5f))
                 return;
 
-            PlayAnnouncement(3f, "Earthmover_Shoot", UseEarthmoverClip(ShootClip, ShootClipTondar, ShootClipMegaslash),
+            PlayAnnouncement(3f, "Earthmover_Shoot", UseEarthmoverClip(ShootClip),
                 "FIRING SEQUENCE INTERRUPTED",
                 (2.1f, 2.05f, 2.55f, "EXTERIOR HULL INTEGRITY:"),
                 (1.5f, 1.6f, 2.4f, "60%")
@@ -175,9 +203,9 @@ namespace UltraVoice.Characters
                 if (src == null)
                     yield break;
 
-                foreach (var (rotundDelay, tondarDelay, megaslashDelay, text) in followUps)
+                foreach (var (rotundDelay, text) in followUps)
                 {
-                    yield return new WaitForSeconds(UseEarthmoverDelay(rotundDelay, tondarDelay, megaslashDelay));
+                    yield return new WaitForSeconds(UseEarthmoverDelay(rotundDelay));
 
                     if (src == null)
                         yield break;
@@ -215,7 +243,7 @@ namespace UltraVoice.Characters
 
             EarthmoverCharacter.lastIdolTime = Time.time;
 
-            EarthmoverCharacter.PlayAnnouncement(0f, "Earthmover_Idol", EarthmoverCharacter.UseEarthmoverClip(EarthmoverCharacter.IdolClip, EarthmoverCharacter.IdolClipTondar, EarthmoverCharacter.IdolClipMegaslash), "ENGAGING SHIELD.");
+            EarthmoverCharacter.PlayAnnouncement(0f, "Earthmover_Idol", EarthmoverCharacter.UseEarthmoverClip(EarthmoverCharacter.IdolClip), "ENGAGING SHIELD.");
         }
     }
 
@@ -238,7 +266,7 @@ namespace UltraVoice.Characters
 
             EarthmoverCharacter.DeathPlayed = true;
 
-            EarthmoverCharacter.PlayAnnouncement(0f, "Earthmover_Death", EarthmoverCharacter.UseEarthmoverClip(EarthmoverCharacter.DeathClip, EarthmoverCharacter.DeathClipTondar, EarthmoverCharacter.DeathClipMegaslash), "WELL-FOUGHT.");
+            EarthmoverCharacter.PlayAnnouncement(0f, "Earthmover_Death", EarthmoverCharacter.UseEarthmoverClip(EarthmoverCharacter.DeathClip), "WELL-FOUGHT.");
         }
     }
 
@@ -339,7 +367,7 @@ namespace UltraVoice.Characters
             if (!VoiceManager.CheckEventCooldown("Earthmover_BloodVent", 1f))
                 return;
 
-            EarthmoverCharacter.PlayAnnouncement(0.5f, "Earthmover_BloodVent", EarthmoverCharacter.UseEarthmoverClip(EarthmoverCharacter.BloodVentClip, EarthmoverCharacter.BloodVentClipTondar, EarthmoverCharacter.BloodVentClipMegaslash),
+            EarthmoverCharacter.PlayAnnouncement(0.5f, "Earthmover_BloodVent", EarthmoverCharacter.UseEarthmoverClip(EarthmoverCharacter.BloodVentClip),
                 "CONTAMINATED BLOOD DETECTED IN FUEL TANK B.",
                 (3.1f, 3.2f, 4.2f, "OPENING VENTS...")
             );
@@ -363,7 +391,7 @@ namespace UltraVoice.Characters
             if (!VoiceManager.CheckCooldown(__instance, 0.1f))
                 return;
 
-            EarthmoverCharacter.PlayAnnouncement(0.1f, "Earthmover_DefenseSystem", EarthmoverCharacter.UseEarthmoverClip(EarthmoverCharacter.DefenseSystemClip, EarthmoverCharacter.DefenseSystemClipTondar, EarthmoverCharacter.DefenseSystemClipMegaslash),
+            EarthmoverCharacter.PlayAnnouncement(0.1f, "Earthmover_DefenseSystem", EarthmoverCharacter.UseEarthmoverClip(EarthmoverCharacter.DefenseSystemClip),
                 "UNAUTHORIZED PERSONNEL DETECTED AT INTERIOR ENTRANCE.",
                 (3.1f, 3.55f, 4.9f, "ENGAGING DEFENSE SYSTEM...")
             );
@@ -400,7 +428,7 @@ namespace UltraVoice.Characters
 
             EarthmoverCharacter.lastBloodFloodTime = Time.time;
 
-            EarthmoverCharacter.PlayAnnouncement(0f, "Earthmover_BloodFlood", EarthmoverCharacter.UseEarthmoverClip(EarthmoverCharacter.BloodFloodClip, EarthmoverCharacter.BloodFloodClipTondar, EarthmoverCharacter.BloodFloodClipMegaslash),
+            EarthmoverCharacter.PlayAnnouncement(0f, "Earthmover_BloodFlood", EarthmoverCharacter.UseEarthmoverClip(EarthmoverCharacter.BloodFloodClip),
                 "UNAUTHORIZED PERSONNEL HAS BREACHED INTERIOR ENTRANCE.",
                 (2.85f, 3.45f, 4.4f, "FLUSHING INTERIOR...")
             );
@@ -434,7 +462,7 @@ namespace UltraVoice.Characters
 
             EarthmoverCharacter.lastBrainBattleTime = Time.time;
 
-            EarthmoverCharacter.PlayAnnouncement(0f, "Earthmover_BrainBattle", EarthmoverCharacter.UseEarthmoverClip(EarthmoverCharacter.BrainBattleClip, EarthmoverCharacter.BrainBattleClipTondar, EarthmoverCharacter.BrainBattleClipMegaslash),
+            EarthmoverCharacter.PlayAnnouncement(0f, "Earthmover_BrainBattle", EarthmoverCharacter.UseEarthmoverClip(EarthmoverCharacter.BrainBattleClip),
                 "UNAUTHORIZED PERSONNEL HAS BREACHED CENTRAL CONTROL TOWER.",
                 (3f, 3.7f, 5.2f, "ENGAGING DEFENSE PROTOCOLS...")
             );
@@ -463,7 +491,7 @@ namespace UltraVoice.Characters
 
             EarthmoverCharacter.lastSelfDestructTime = Time.time;
 
-            EarthmoverCharacter.PlayAnnouncement(0.25f, "Earthmover_SelfDestruct", EarthmoverCharacter.UseEarthmoverClip(EarthmoverCharacter.BrainKilledClip, EarthmoverCharacter.BrainKilledClipTondar, EarthmoverCharacter.BrainKilledClipMegaslash),
+            EarthmoverCharacter.PlayAnnouncement(0.25f, "Earthmover_SelfDestruct", EarthmoverCharacter.UseEarthmoverClip(EarthmoverCharacter.BrainKilledClip),
                 "CRITICAL DAMAGE DETECTED IN CENTRAL CONTROL TOWER!",
                 (3.3f, 3.65f, 4.4f, "SELF-DESTRUCT SEQUENCE INITIATED,"),
                 (2.05f, 2.6f, 3.55f, "ALL PERSONNEL EVACUATE IMMEDIATELY!")
