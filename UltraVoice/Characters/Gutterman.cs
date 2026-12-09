@@ -60,7 +60,9 @@ namespace UltraVoice.Characters
 #region PROCEDIMIENTOS QUE SELECCIONAN LOS ARCHIVOS NUEVOS
         public static AudioClip[] UseGuttermanClips(AudioClip[] guttermanClips)
         {
-            return guttermanClips;
+            return UltraVoicePlugin.GuttermanVoiceActorField != null && UltraVoicePlugin.GuttermanVoiceActorField.value == UltraVoicePlugin.GuttermanVoiceActor.GuttermanVA
+                ? guttermanClips
+                : guttermanClips;
         }
 #endregion
 
