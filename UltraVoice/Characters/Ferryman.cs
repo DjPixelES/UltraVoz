@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -113,6 +113,44 @@ namespace UltraVoice.Characters
                 ? UltraVoicePlugin.FerrymanVoiceActorField.value
                 : UltraVoicePlugin.FerrymanVoiceActor.Mel;
 
+
+#region PROCEDIMIENTOS QUE SELECCIONAN LOS ARCHIVOS NUEVOS
+        public static AudioClip UseFerrymanClip(AudioClip ferrymanVAClip)
+        {
+            switch (CurrentActor)
+            {
+                case UltraVoicePlugin.FerrymanVoiceActor.FerrymanVA:
+                    return ferrymanVAClip;
+                default:
+                    return ferrymanVAClip;
+            }
+        }
+
+        public static AudioClip[] UseFerrymanClips(AudioClip[] ferrymanVAClips)
+        {
+            switch (CurrentActor)
+            {
+                case UltraVoicePlugin.FerrymanVoiceActor.FerrymanVA:
+                    return ferrymanVAClips;
+                default:
+                    return ferrymanVAClips;
+            }
+        }
+
+        public static float UseFerrymanDelay(float ferrymanVADelay)
+        {
+            switch (CurrentActor)
+            {
+                case UltraVoicePlugin.FerrymanVoiceActor.FerrymanVA:
+                    return ferrymanVADelay;
+                default:
+                    return ferrymanVADelay;
+            }
+        }
+#endregion
+
+/* 
+#region PROCEDIMIENTOS QUE SELECCIONAN LOS ARCHIVOS ORIGINALES
         public static AudioClip UseFerrymanClip(AudioClip melClip, AudioClip soilClip, AudioClip nickyClip)
         {
             switch (CurrentActor)
@@ -151,24 +189,25 @@ namespace UltraVoice.Characters
                     return melDelay;
             }
         }
-
+#endregion
+ */
         public static void LoadVoiceLines(BepInEx.Logging.ManualLogSource logger)
         {
-            BossIntroClip = UltraVoicePlugin.LoadClip("Ferryman.Mel.ferry_FightStarted.wav");
-            CoinSkipClip = UltraVoicePlugin.LoadClip("Ferryman.Mel.Ferry_CoinSkip.wav");
-            CoinFightClip = UltraVoicePlugin.LoadClip("Ferryman.Mel.ferry_CoinFight.wav");
-            PhaseChangeClip = UltraVoicePlugin.LoadClip("Ferryman.Mel.ferry_PhaseChange.wav");
-            ApproachClip = UltraVoicePlugin.LoadClip("Ferryman.Mel.ferry_Approach.wav");
-            AgonisIntroClip = UltraVoicePlugin.LoadClip("Ferryman.Mel.ferry_SpawnSpecialAgonis.wav");
-            RudrakshaIntroClip = UltraVoicePlugin.LoadClip("Ferryman.Mel.ferry_SpawnSpecialRudraksha.wav");
-            AgonisDownedClip = UltraVoicePlugin.LoadClip("Ferryman.Mel.ferry_DownedAgonis.wav");
-            RudrakshaDownedClip = UltraVoicePlugin.LoadClip("Ferryman.Mel.ferry_DownedRudraksha.wav");
+            BossIntroClip = UltraVoicePlugin.LoadClip("Ferryman.FerrymanVA.ferry_FightStarted.wav");
+            CoinSkipClip = UltraVoicePlugin.LoadClip("Ferryman.FerrymanVA.Ferry_CoinSkip.wav");
+            CoinFightClip = UltraVoicePlugin.LoadClip("Ferryman.FerrymanVA.ferry_CoinFight.wav");
+            PhaseChangeClip = UltraVoicePlugin.LoadClip("Ferryman.FerrymanVA.ferry_PhaseChange.wav");
+            ApproachClip = UltraVoicePlugin.LoadClip("Ferryman.FerrymanVA.ferry_Approach.wav");
+            AgonisIntroClip = UltraVoicePlugin.LoadClip("Ferryman.FerrymanVA.ferry_SpawnSpecialAgonis.wav");
+            RudrakshaIntroClip = UltraVoicePlugin.LoadClip("Ferryman.FerrymanVA.ferry_SpawnSpecialRudraksha.wav");
+            AgonisDownedClip = UltraVoicePlugin.LoadClip("Ferryman.FerrymanVA.ferry_DownedAgonis.wav");
+            RudrakshaDownedClip = UltraVoicePlugin.LoadClip("Ferryman.FerrymanVA.ferry_DownedRudraksha.wav");
 
-            SpawnClips = UltraVoicePlugin.LoadClips("Ferryman.Mel.ferry_Spawn{0}.wav", 5);
-            ChatterClips = UltraVoicePlugin.LoadClips("Ferryman.Mel.Ferry_Chatter{0}.wav", 4);
-            DeathClips = UltraVoicePlugin.LoadClips("Ferryman.Mel.ferry_Death{0}.wav", 3);
+            SpawnClips = UltraVoicePlugin.LoadClips("Ferryman.FerrymanVA.ferry_Spawn{0}.wav", 5);
+            ChatterClips = UltraVoicePlugin.LoadClips("Ferryman.FerrymanVA.Ferry_Chatter{0}.wav", 4);
+            DeathClips = UltraVoicePlugin.LoadClips("Ferryman.FerrymanVA.ferry_Death{0}.wav", 3);
 
-            BossIntroClipSoil = UltraVoicePlugin.LoadClip("Ferryman.Soil.ferry_FightStarted.wav");
+            /* BossIntroClipSoil = UltraVoicePlugin.LoadClip("Ferryman.Soil.ferry_FightStarted.wav");
             BossIntroClipNicky = UltraVoicePlugin.LoadClip("Ferryman.Nicky.ferry_FightStarted.wav");
             CoinSkipClipSoil = UltraVoicePlugin.LoadClip("Ferryman.Soil.Ferry_CoinSkip.wav");
             CoinSkipClipNicky = UltraVoicePlugin.LoadClip("Ferryman.Nicky.Ferry_CoinSkip.wav");
@@ -192,12 +231,12 @@ namespace UltraVoice.Characters
             ChatterClipsSoil = UltraVoicePlugin.LoadClips("Ferryman.Soil.Ferry_Chatter{0}.wav", 4);
             ChatterClipsNicky = UltraVoicePlugin.LoadClips("Ferryman.Nicky.Ferry_Chatter{0}.wav", 4);
             DeathClipsSoil = UltraVoicePlugin.LoadClips("Ferryman.Soil.ferry_Death{0}.wav", 3);
-            DeathClipsNicky = UltraVoicePlugin.LoadClips("Ferryman.Nicky.ferry_Death{0}.wav", 3);
+            DeathClipsNicky = UltraVoicePlugin.LoadClips("Ferryman.Nicky.ferry_Death{0}.wav", 3); */
 
             logger.LogInfo("Ferryman voice lines loaded successfully!");
         }
 
-        public static void PlayScriptedLine(Component enemy, string sourceName, AudioClip clip, string firstSub, bool interrupt, float startDelay, params (float melDelay, float soilDelay, float nickyDelay, string text)[] followUps)
+        public static void PlayScriptedLine(Component enemy, string sourceName, AudioClip clip, string firstSub, bool interrupt, float startDelay, params (float ferrymanVADelay, string text)[] followUps)
         {
             UltraVoicePlugin.Instance.StartCoroutine(Routine());
 
@@ -214,9 +253,9 @@ namespace UltraVoice.Characters
                 if (src == null)
                     yield break;
 
-                foreach (var (melDelay, soilDelay, nickyDelay, text) in followUps)
+                foreach (var (ferrymanVADelay, text) in followUps)
                 {
-                    yield return new WaitForSeconds(UseFerrymanDelay(melDelay, soilDelay, nickyDelay));
+                    yield return new WaitForSeconds(UseFerrymanDelay(ferrymanVADelay));
 
                     if (!src)
                         yield break;
@@ -245,7 +284,7 @@ namespace UltraVoice.Characters
             {
                 if (FerrymanCharacter.FerrymanCoinTossed)
                 {
-                    AudioClip clip = FerrymanCharacter.UseFerrymanClip(FerrymanCharacter.CoinFightClip, FerrymanCharacter.CoinFightClipSoil, FerrymanCharacter.CoinFightClipNicky);
+                    AudioClip clip = FerrymanCharacter.UseFerrymanClip(FerrymanCharacter.CoinFightClip);
 
                     VoiceManager.spawnVoiceEndTimes[__instance] = Time.time + clip.length;
 
@@ -256,7 +295,7 @@ namespace UltraVoice.Characters
                 }
                 else
                 {
-                    AudioClip clip = FerrymanCharacter.UseFerrymanClip(FerrymanCharacter.BossIntroClip, FerrymanCharacter.BossIntroClipSoil, FerrymanCharacter.BossIntroClipNicky);
+                    AudioClip clip = FerrymanCharacter.UseFerrymanClip(FerrymanCharacter.BossIntroClip);
 
                     VoiceManager.spawnVoiceEndTimes[__instance] = Time.time + clip.length;
 
@@ -268,17 +307,17 @@ namespace UltraVoice.Characters
             }
             else if (!FerrymanCharacter.IsAgonisOrRudraksha(__instance))
                 VoiceManager.PlayRandomVoice(__instance, "Ferryman",
-                    FerrymanCharacter.UseFerrymanClips(FerrymanCharacter.SpawnClips, FerrymanCharacter.SpawnClipsSoil, FerrymanCharacter.SpawnClipsNicky),
+                    FerrymanCharacter.UseFerrymanClips(FerrymanCharacter.SpawnClips),
                     FerrymanCharacter.SpawnSubs,
                     randomPitch: true
                 );
             else if (FerrymanCharacter.IsAgonis(__instance))
                 VoiceManager.CreateVoiceSource(__instance, "Ferryman",
-                    FerrymanCharacter.UseFerrymanClip(FerrymanCharacter.AgonisIntroClip, FerrymanCharacter.AgonisIntroClipSoil, FerrymanCharacter.AgonisIntroClipNicky)
+                    FerrymanCharacter.UseFerrymanClip(FerrymanCharacter.AgonisIntroClip)
                 );
             else if (FerrymanCharacter.IsRudraksha(__instance))
                 VoiceManager.CreateVoiceSource(__instance, "Ferryman",
-                    FerrymanCharacter.UseFerrymanClip(FerrymanCharacter.RudrakshaIntroClip, FerrymanCharacter.RudrakshaIntroClipSoil, FerrymanCharacter.RudrakshaIntroClipNicky),
+                    FerrymanCharacter.UseFerrymanClip(FerrymanCharacter.RudrakshaIntroClip),
                     "Leave us alone!"
                 );
         }
@@ -294,7 +333,7 @@ namespace UltraVoice.Characters
             FerrymanCharacter.FerrymanCoinTossed = true;
 
             FerrymanCharacter.PlayScriptedLine(__instance, "FerrymanSkip",
-                FerrymanCharacter.UseFerrymanClip(FerrymanCharacter.CoinSkipClip, FerrymanCharacter.CoinSkipClipSoil, FerrymanCharacter.CoinSkipClipNicky),
+                FerrymanCharacter.UseFerrymanClip(FerrymanCharacter.CoinSkipClip),
                 "Hm?", true, 0.25f,
                 (1.35f, 1.35f, 1.2f, "This shall do."),
                 (1.6f, 1.65f, 1.85f, "You may pass.")
@@ -322,7 +361,7 @@ namespace UltraVoice.Characters
                 return;
 
             VoiceManager.PlayRandomVoice(__instance, "Ferryman",
-                FerrymanCharacter.UseFerrymanClips(FerrymanCharacter.ChatterClips, FerrymanCharacter.ChatterClipsSoil, FerrymanCharacter.ChatterClipsNicky),
+                FerrymanCharacter.UseFerrymanClips(FerrymanCharacter.ChatterClips),
                 FerrymanCharacter.ChatterSubs,
                 randomPitch: true
             );
@@ -351,7 +390,7 @@ namespace UltraVoice.Characters
             FerrymanCharacter.FerrymanPhaseChangePlayed = true;
 
             FerrymanCharacter.PlayScriptedLine(__instance, "FerrymanPhase",
-                FerrymanCharacter.UseFerrymanClip(FerrymanCharacter.PhaseChangeClip, FerrymanCharacter.PhaseChangeClipSoil, FerrymanCharacter.PhaseChangeClipNicky),
+                FerrymanCharacter.UseFerrymanClip(FerrymanCharacter.PhaseChangeClip),
                 null, true, 0f,
                 (1.4f, 1.3f, 1f, "I am not finished with you!")
             );
@@ -369,7 +408,7 @@ namespace UltraVoice.Characters
                 return;
 
             VoiceManager.PlayRandomVoice(__instance, "Ferryman",
-                FerrymanCharacter.UseFerrymanClips(FerrymanCharacter.DeathClips, FerrymanCharacter.DeathClipsSoil, FerrymanCharacter.DeathClipsNicky),
+                FerrymanCharacter.UseFerrymanClips(FerrymanCharacter.DeathClips),
                 null,
                 true,
                 randomPitch: true
@@ -386,11 +425,11 @@ namespace UltraVoice.Characters
 
             if (FerrymanCharacter.IsAgonis(__instance))
                 VoiceManager.CreateVoiceSource(__instance, "Ferryman",
-                    FerrymanCharacter.UseFerrymanClip(FerrymanCharacter.AgonisDownedClip, FerrymanCharacter.AgonisDownedClipSoil, FerrymanCharacter.AgonisDownedClipNicky)
+                    FerrymanCharacter.UseFerrymanClip(FerrymanCharacter.AgonisDownedClip)
                 );
             else if (FerrymanCharacter.IsRudraksha(__instance))
                 FerrymanCharacter.PlayScriptedLine(__instance, "FerrymanDowned",
-                    FerrymanCharacter.UseFerrymanClip(FerrymanCharacter.RudrakshaDownedClip, FerrymanCharacter.RudrakshaDownedClipSoil, FerrymanCharacter.RudrakshaDownedClipNicky),
+                    FerrymanCharacter.UseFerrymanClip(FerrymanCharacter.RudrakshaDownedClip),
                     null, true, 0f,
                     (1.25f, 1.35f, 1.25f, "No, not now...")
                 );
@@ -431,7 +470,7 @@ namespace UltraVoice.Characters
             VoiceManager.CreateVoiceSource(
                 __instance,
                 "FerrymanApproach",
-                FerrymanCharacter.UseFerrymanClip(FerrymanCharacter.ApproachClip, FerrymanCharacter.ApproachClipSoil, FerrymanCharacter.ApproachClipNicky),
+                FerrymanCharacter.UseFerrymanClip(FerrymanCharacter.ApproachClip),
                 "Who goes there?",
                 subtitleColor: FerrymanCharacter.FerrymanColor
             );
