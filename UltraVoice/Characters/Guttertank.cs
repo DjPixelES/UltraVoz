@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -67,32 +67,43 @@ namespace UltraVoice.Characters
 
         public static bool GuttertankSpawnInMirror = false;
 
-        public static AudioClip[] UseGuttertankClips(AudioClip[] melClips, AudioClip[] virchewClips)
+#region PROCEDIMIENTOS QUE SELECCIONAN LOS ARCHIVOS NUEVOS
+        public static AudioClip[] UseGuttertankClips(AudioClip[] guttertankVAClips)
+        {
+            return UltraVoicePlugin.GuttertankVoiceActorField != null && UltraVoicePlugin.GuttertankVoiceActorField.value == UltraVoicePlugin.GuttertankVoiceActor.GuttertankVA
+                ? guttertankVAClips
+                : guttertankVAClips;
+        }
+#endregion
+
+#region PROCEDIMIENTOS QUE SELECCIONAN LOS ARCHIVOS ORIGINALES
+        /* public static AudioClip[] UseGuttertankClips(AudioClip[] melClips, AudioClip[] virchewClips)
         {
             return UltraVoicePlugin.GuttertankVoiceActorField != null && UltraVoicePlugin.GuttertankVoiceActorField.value == UltraVoicePlugin.GuttertankVoiceActor.Virchew
                 ? virchewClips
                 : melClips;
-        }
+        } */
+#endregion
 
         public static void LoadVoiceLines(BepInEx.Logging.ManualLogSource logger)
         {
-            SpawnClips = UltraVoicePlugin.LoadClips("Guttertank.Mel.gt_Spawn{0}.wav", 4);
-            AttackClips = UltraVoicePlugin.LoadClips("Guttertank.Mel.gt_Attack{0}.wav", 3);
-            LandmineClips = UltraVoicePlugin.LoadClips("Guttertank.Mel.gt_Landmine{0}.wav", 3);
-            PunchClips = UltraVoicePlugin.LoadClips("Guttertank.Mel.gt_Punch{0}.wav", 3);
-            PunchHitClips = UltraVoicePlugin.LoadClips("Guttertank.Mel.gt_PunchHit{0}.wav", 3);
-            FrustratedClips = UltraVoicePlugin.LoadClips("Guttertank.Mel.gt_PunchTrip{0}.wav", 4);
-            DeathClips = UltraVoicePlugin.LoadClips("Guttertank.Mel.gt_Death{0}.wav", 3);
-            TripPainClips = UltraVoicePlugin.LoadClips("Guttertank.Mel.gt_TripPain{0}.wav", 3);
+            SpawnClips = UltraVoicePlugin.LoadClips("Guttertank.GuttertankVA.gt_Spawn{0}.wav", 4);
+            AttackClips = UltraVoicePlugin.LoadClips("Guttertank.GuttertankVA.gt_Attack{0}.wav", 3);
+            LandmineClips = UltraVoicePlugin.LoadClips("Guttertank.GuttertankVA.gt_Landmine{0}.wav", 3);
+            PunchClips = UltraVoicePlugin.LoadClips("Guttertank.GuttertankVA.gt_Punch{0}.wav", 3);
+            PunchHitClips = UltraVoicePlugin.LoadClips("Guttertank.GuttertankVA.gt_PunchHit{0}.wav", 3);
+            FrustratedClips = UltraVoicePlugin.LoadClips("Guttertank.GuttertankVA.gt_PunchTrip{0}.wav", 4);
+            DeathClips = UltraVoicePlugin.LoadClips("Guttertank.GuttertankVA.gt_Death{0}.wav", 3);
+            TripPainClips = UltraVoicePlugin.LoadClips("Guttertank.GuttertankVA.gt_TripPain{0}.wav", 3);
 
-            SpawnClipsVirchew = UltraVoicePlugin.LoadClips("Guttertank.Virchew.gt_Spawn{0}.wav", 4);
+            /* SpawnClipsVirchew = UltraVoicePlugin.LoadClips("Guttertank.Virchew.gt_Spawn{0}.wav", 4);
             AttackClipsVirchew = UltraVoicePlugin.LoadClips("Guttertank.Virchew.gt_Attack{0}.wav", 3);
             LandmineClipsVirchew = UltraVoicePlugin.LoadClips("Guttertank.Virchew.gt_Landmine{0}.wav", 3);
             PunchClipsVirchew = UltraVoicePlugin.LoadClips("Guttertank.Virchew.gt_Punch{0}.wav", 3);
             PunchHitClipsVirchew = UltraVoicePlugin.LoadClips("Guttertank.Virchew.gt_PunchHit{0}.wav", 3);
             FrustratedClipsVirchew = UltraVoicePlugin.LoadClips("Guttertank.Virchew.gt_PunchTrip{0}.wav", 4);
             DeathClipsVirchew = UltraVoicePlugin.LoadClips("Guttertank.Virchew.gt_Death{0}.wav", 3);
-            TripPainClipsVirchew = UltraVoicePlugin.LoadClips("Guttertank.Virchew.gt_TripPain{0}.wav", 3);
+            TripPainClipsVirchew = UltraVoicePlugin.LoadClips("Guttertank.Virchew.gt_TripPain{0}.wav", 3); */
 
             logger.LogInfo("Guttertank voice lines loaded successfully!");
         }
@@ -117,7 +128,7 @@ namespace UltraVoice.Characters
             }
 
             VoiceManager.PlayRandomVoice(__instance, "Guttertank",
-                GuttertankCharacter.UseGuttertankClips(GuttertankCharacter.SpawnClips, GuttertankCharacter.SpawnClipsVirchew),
+                GuttertankCharacter.UseGuttertankClips(GuttertankCharacter.SpawnClips),
                 GuttertankCharacter.SpawnSubs,
                 false
             );
@@ -138,7 +149,7 @@ namespace UltraVoice.Characters
                 return;
 
             VoiceManager.PlayRandomVoice(__instance, "Guttertank",
-                GuttertankCharacter.UseGuttertankClips(GuttertankCharacter.PunchHitClips, GuttertankCharacter.PunchHitClipsVirchew),
+                GuttertankCharacter.UseGuttertankClips(GuttertankCharacter.PunchHitClips),
                 GuttertankCharacter.PunchHitSubs,
                 interrupt: true
             );
@@ -159,7 +170,7 @@ namespace UltraVoice.Characters
                 return;
 
             VoiceManager.PlayRandomVoice(__instance, "Guttertank",
-                GuttertankCharacter.UseGuttertankClips(GuttertankCharacter.LandmineClips, GuttertankCharacter.LandmineClipsVirchew),
+                GuttertankCharacter.UseGuttertankClips(GuttertankCharacter.LandmineClips),
                 GuttertankCharacter.LandmineSubs
             );
         }
@@ -179,7 +190,7 @@ namespace UltraVoice.Characters
                 return;
 
             VoiceManager.PlayRandomVoice(__instance, "Guttertank",
-                GuttertankCharacter.UseGuttertankClips(GuttertankCharacter.AttackClips, GuttertankCharacter.AttackClipsVirchew),
+                GuttertankCharacter.UseGuttertankClips(GuttertankCharacter.AttackClips),
                 GuttertankCharacter.AttackSubs
             );
         }
@@ -196,7 +207,7 @@ namespace UltraVoice.Characters
                 return;
 
             VoiceManager.PlayRandomVoice(__instance, "Guttertank",
-                GuttertankCharacter.UseGuttertankClips(GuttertankCharacter.PunchClips, GuttertankCharacter.PunchClipsVirchew),
+                GuttertankCharacter.UseGuttertankClips(GuttertankCharacter.PunchClips),
                 null
             );
         }
@@ -213,7 +224,7 @@ namespace UltraVoice.Characters
                 return;
 
             VoiceManager.PlayRandomVoice(__instance, "Guttertank",
-                GuttertankCharacter.UseGuttertankClips(GuttertankCharacter.TripPainClips, GuttertankCharacter.TripPainClipsVirchew),
+                GuttertankCharacter.UseGuttertankClips(GuttertankCharacter.TripPainClips),
                 null,
                 true
             );
@@ -228,7 +239,7 @@ namespace UltraVoice.Characters
                     yield break;
 
                 VoiceManager.PlayRandomVoice(tank, "Guttertank",
-                    GuttertankCharacter.UseGuttertankClips(GuttertankCharacter.FrustratedClips, GuttertankCharacter.FrustratedClipsVirchew),
+                    GuttertankCharacter.UseGuttertankClips(GuttertankCharacter.FrustratedClips),
                     GuttertankCharacter.FrustratedSubs,
                     true
                 );
@@ -247,7 +258,7 @@ namespace UltraVoice.Characters
                 return;
 
             VoiceManager.PlayRandomVoice(__instance, "Guttertank",
-                GuttertankCharacter.UseGuttertankClips(GuttertankCharacter.DeathClips, GuttertankCharacter.DeathClipsVirchew),
+                GuttertankCharacter.UseGuttertankClips(GuttertankCharacter.DeathClips),
                 null,
                 true
             );
