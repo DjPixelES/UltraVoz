@@ -219,9 +219,10 @@ namespace UltraVoice
 
         public enum FerrymanVoiceActor
         {
-            Mel,
+            FerrymanVA
+            /* Mel,
             Soil,
-            Nicky
+            Nicky */
         }
 
         public enum V1VoiceActor
