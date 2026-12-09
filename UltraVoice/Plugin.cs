@@ -242,8 +242,9 @@ namespace UltraVoice
 
         public enum IdolVoiceActor
         {
-            Voinvi,
-            Virchew
+            IdolVA
+            /* Voinvi,
+            Virchew */
         }
 
         public enum VirtueVoiceActor
