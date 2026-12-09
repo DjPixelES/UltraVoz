@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using System.Collections.Generic;
 using UltraVoice.Utilities;
 using UnityEngine;
@@ -30,20 +30,20 @@ namespace UltraVoice.Characters
             "Spare me thy wrath.",
         };
 
-        public static AudioClip[] UseIdolClips(AudioClip[] voinviClips, AudioClip[] virchewClips)
+        public static AudioClip[] UseIdolClips(AudioClip[] idolVAClips)
         {
-            return UltraVoicePlugin.IdolVoiceActorField != null && UltraVoicePlugin.IdolVoiceActorField.value == UltraVoicePlugin.IdolVoiceActor.Virchew
-                ? virchewClips
-                : voinviClips;
+            return UltraVoicePlugin.IdolVoiceActorField != null && UltraVoicePlugin.IdolVoiceActorField.value == UltraVoicePlugin.IdolVoiceActor.IdolVA
+                ? idolVAClips
+                : idolVAClips;
         }
 
         public static void LoadVoiceLines(BepInEx.Logging.ManualLogSource logger)
         {
-            BlessClips = UltraVoicePlugin.LoadClips("Idol.Voinvi.idol_Spawn{0}.wav", 5);
-            VulnerableClips = UltraVoicePlugin.LoadClips("Idol.Voinvi.idol_Vulnerable{0}.wav", 4);
+            BlessClips = UltraVoicePlugin.LoadClips("Idol.idolVA.idol_Spawn{0}.wav", 5);
+            VulnerableClips = UltraVoicePlugin.LoadClips("Idol.idolVA.idol_Vulnerable{0}.wav", 4);
 
-            BlessClipsVirchew = UltraVoicePlugin.LoadClips("Idol.Virchew.idol_Spawn{0}.wav", 5);
-            VulnerableClipsVirchew = UltraVoicePlugin.LoadClips("Idol.Virchew.idol_Vulnerable{0}.wav", 4);
+            /* BlessClipsVirchew = UltraVoicePlugin.LoadClips("Idol.Virchew.idol_Spawn{0}.wav", 5);
+            VulnerableClipsVirchew = UltraVoicePlugin.LoadClips("Idol.Virchew.idol_Vulnerable{0}.wav", 4); */
 
             logger.LogInfo("Idol voice lines loaded successfully!");
         }
@@ -107,7 +107,7 @@ namespace UltraVoice.Characters
                 return;
 
             VoiceManager.PlayRandomVoice(__instance, "Idol",
-                    IdolCharacter.UseIdolClips(IdolCharacter.BlessClips, IdolCharacter.BlessClipsVirchew),
+                    IdolCharacter.UseIdolClips(IdolCharacter.BlessClips),
                     IdolCharacter.BlessSubs,
                     interrupt: true,
                     randomPitch: true
@@ -129,7 +129,7 @@ namespace UltraVoice.Characters
                 return;
 
             VoiceManager.PlayRandomVoice(__instance, "Idol",
-                IdolCharacter.UseIdolClips(IdolCharacter.VulnerableClips, IdolCharacter.VulnerableClipsVirchew),
+                IdolCharacter.UseIdolClips(IdolCharacter.VulnerableClips),
                 IdolCharacter.VulnerableSubs,
                 randomPitch: true
             );
