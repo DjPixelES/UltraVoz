@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using System.Collections;
 using UltraVoice.Utilities;
 using UnityEngine;
@@ -70,6 +70,38 @@ namespace UltraVoice.Characters
 
         public static Color CerberusColor => VoiceManager.GetEnemyTypeColor(EnemyType.Cerberus);
 
+#region PROCEDIMIENTOS QUE SELECCIONAN LOS ARCHIVOS NUEVOS
+        public static AudioClip UseCerberusClip(AudioClip cerberusVAClip)
+        {
+            if (UltraVoicePlugin.CerberusVoiceActorField == null)
+                return cerberusVAClip;
+
+            switch (UltraVoicePlugin.CerberusVoiceActorField.value)
+            {
+                case UltraVoicePlugin.CerberusVoiceActor.CerberusVA:
+                    return cerberusVAClip;
+                default:
+                    return cerberusVAClip;
+            }
+        }
+        
+
+        public static AudioClip[] UseCerberusClips(AudioClip[] cerberusVAClips)
+        {
+            if (UltraVoicePlugin.CerberusVoiceActorField == null)
+                return cerberusVAClips;
+
+            switch (UltraVoicePlugin.CerberusVoiceActorField.value)
+            {
+                case UltraVoicePlugin.CerberusVoiceActor.CerberusVA:
+                    return cerberusVAClips;
+                default:
+                    return cerberusVAClips;
+            }
+        }
+#endregion
+/*
+#region PROCEDIMIENTOS QUE SELECCIONAN LOS ARCHIVOS ORIGINALES
         public static AudioClip UseCerberusClip(AudioClip melClip, AudioClip soilClip, AudioClip rotundClip)
         {
             if (UltraVoicePlugin.CerberusVoiceActorField == null)
@@ -85,6 +117,7 @@ namespace UltraVoice.Characters
                     return melClip;
             }
         }
+        
 
         public static AudioClip[] UseCerberusClips(AudioClip[] melClips, AudioClip[] soilClips, AudioClip[] rotundClips)
         {
@@ -101,18 +134,20 @@ namespace UltraVoice.Characters
                     return melClips;
             }
         }
+#endregion
+*/
 
         public static void LoadVoiceLines(BepInEx.Logging.ManualLogSource logger)
         {
-            PreludeClip = UltraVoicePlugin.LoadClip("Cerberus.Mel.cerb_WakeUpSpecial.wav");
-            AwakenClips = UltraVoicePlugin.LoadClips("Cerberus.Mel.cerb_WakeUp{0}.wav", 6);
-            EnrageClips = UltraVoicePlugin.LoadClips("Cerberus.Mel.cerb_Enrage{0}.wav", 4);
-            ThrowClips = UltraVoicePlugin.LoadClips("Cerberus.Mel.cerb_Orb{0}.wav", 2);
-            StompClips = UltraVoicePlugin.LoadClips("Cerberus.Mel.cerb_Stomp{0}.wav", 2);
-            TackleClips = UltraVoicePlugin.LoadClips("Cerberus.Mel.cerb_Tackle{0}.wav", 2);
-            DeathClips = UltraVoicePlugin.LoadClips("Cerberus.Mel.cerb_Death{0}.wav", 3);
+            PreludeClip = UltraVoicePlugin.LoadClip("Cerberus.CerberusVA.cerb_WakeUpSpecial.wav");
+            AwakenClips = UltraVoicePlugin.LoadClips("Cerberus.CerberusVA.cerb_WakeUp{0}.wav", 6);
+            EnrageClips = UltraVoicePlugin.LoadClips("Cerberus.CerberusVA.cerb_Enrage{0}.wav", 4);
+            ThrowClips = UltraVoicePlugin.LoadClips("Cerberus.CerberusVA.cerb_Orb{0}.wav", 2);
+            StompClips = UltraVoicePlugin.LoadClips("Cerberus.CerberusVA.cerb_Stomp{0}.wav", 2);
+            TackleClips = UltraVoicePlugin.LoadClips("Cerberus.CerberusVA.cerb_Tackle{0}.wav", 2);
+            DeathClips = UltraVoicePlugin.LoadClips("Cerberus.CerberusVA.cerb_Death{0}.wav", 3);
 
-            PreludeClipSoil = UltraVoicePlugin.LoadClip("Cerberus.Soil.cerb_WakeUpSpecial.wav");
+            /* PreludeClipSoil = UltraVoicePlugin.LoadClip("Cerberus.Soil.cerb_WakeUpSpecial.wav");
             AwakenClipsSoil = UltraVoicePlugin.LoadClips("Cerberus.Soil.cerb_WakeUp{0}.wav", 6);
             EnrageClipsSoil = UltraVoicePlugin.LoadClips("Cerberus.Soil.cerb_Enrage{0}.wav", 4);
             ThrowClipsSoil = UltraVoicePlugin.LoadClips("Cerberus.Soil.cerb_Orb{0}.wav", 2);
@@ -126,7 +161,7 @@ namespace UltraVoice.Characters
             ThrowClipsRotund = UltraVoicePlugin.LoadClips("Cerberus.Rotund.cerb_Orb{0}.wav", 2);
             StompClipsRotund = UltraVoicePlugin.LoadClips("Cerberus.Rotund.cerb_Stomp{0}.wav", 2);
             TackleClipsRotund = UltraVoicePlugin.LoadClips("Cerberus.Rotund.cerb_Tackle{0}.wav", 2);
-            DeathClipsRotund = UltraVoicePlugin.LoadClips("Cerberus.Rotund.cerb_Death{0}.wav", 3);
+            DeathClipsRotund = UltraVoicePlugin.LoadClips("Cerberus.Rotund.cerb_Death{0}.wav", 3); */
 
             logger.LogInfo("Cerberus voice lines loaded successfully!");
         }
@@ -157,7 +192,7 @@ namespace UltraVoice.Characters
             AudioSource src = VoiceManager.CreateVoiceSource(
                 cerb,
                 "CerberusIntro",
-                CerberusCharacter.UseCerberusClip(CerberusCharacter.PreludeClip, CerberusCharacter.PreludeClipSoil, CerberusCharacter.PreludeClipRotund),
+                CerberusCharacter.UseCerberusClip(CerberusCharacter.PreludeClip),
                 "You tread forbidden ground, machine",
                 shouldInterrupt: true,
                 subtitleColor: CerberusCharacter.CerberusColor,
@@ -203,7 +238,7 @@ namespace UltraVoice.Characters
             if (cerb == null)
                 yield break;
 
-            AudioClip[] awakenClips = CerberusCharacter.UseCerberusClips(CerberusCharacter.AwakenClips, CerberusCharacter.AwakenClipsSoil, CerberusCharacter.AwakenClipsRotund);
+            AudioClip[] awakenClips = CerberusCharacter.UseCerberusClips(CerberusCharacter.AwakenClips);
 
             int i = Random.Range(0, awakenClips.Length);
 
@@ -238,7 +273,7 @@ namespace UltraVoice.Characters
                 return;
 
             VoiceManager.PlayRandomVoiceDelayed(Random.Range(0f, 0.4f), __instance, "Cerberus",
-                CerberusCharacter.UseCerberusClips(CerberusCharacter.EnrageClips, CerberusCharacter.EnrageClipsSoil, CerberusCharacter.EnrageClipsRotund),
+                CerberusCharacter.UseCerberusClips(CerberusCharacter.EnrageClips),
                 CerberusCharacter.EnrageSubs,
                 interrupt: true,
                 randomPitch: true
@@ -261,7 +296,7 @@ namespace UltraVoice.Characters
                 return;
 
             VoiceManager.PlayRandomVoiceDelayed(0.2f, __instance, "Cerberus",
-                CerberusCharacter.UseCerberusClips(CerberusCharacter.ThrowClips, CerberusCharacter.ThrowClipsSoil, CerberusCharacter.ThrowClipsRotund),
+                CerberusCharacter.UseCerberusClips(CerberusCharacter.ThrowClips),
                 CerberusCharacter.ThrowSubs,
                 randomPitch: true
             );
@@ -283,7 +318,7 @@ namespace UltraVoice.Characters
                 return;
 
             VoiceManager.PlayRandomVoiceDelayed(0.2f, __instance, "Cerberus",
-                CerberusCharacter.UseCerberusClips(CerberusCharacter.StompClips, CerberusCharacter.StompClipsSoil, CerberusCharacter.StompClipsRotund),
+                CerberusCharacter.UseCerberusClips(CerberusCharacter.StompClips),
                 CerberusCharacter.StompSubs,
                 randomPitch: true
             );
@@ -305,7 +340,7 @@ namespace UltraVoice.Characters
                 return;
 
             VoiceManager.PlayRandomVoiceDelayed(0.2f, __instance, "Cerberus",
-                CerberusCharacter.UseCerberusClips(CerberusCharacter.TackleClips, CerberusCharacter.TackleClipsSoil, CerberusCharacter.TackleClipsRotund),
+                CerberusCharacter.UseCerberusClips(CerberusCharacter.TackleClips),
                 CerberusCharacter.TackleSubs,
                 randomPitch: true
             );
@@ -321,7 +356,7 @@ namespace UltraVoice.Characters
                 return;
 
             VoiceManager.PlayRandomVoice(__instance, "Cerberus",
-                CerberusCharacter.UseCerberusClips(CerberusCharacter.DeathClips, CerberusCharacter.DeathClipsSoil, CerberusCharacter.DeathClipsRotund),
+                CerberusCharacter.UseCerberusClips(CerberusCharacter.DeathClips),
                 null,
                 interrupt: true,
                 randomPitch: true
