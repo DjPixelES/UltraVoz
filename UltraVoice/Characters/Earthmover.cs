@@ -47,25 +47,25 @@ namespace UltraVoice.Characters
                 : UltraVoicePlugin.EarthmoverVoiceActor.VAActor;
 
 #region PROCEDIMIENTOS QUE SELECCIONAN LOS ARCHIVOS NUEVOS
-        public static AudioClip UseEarthmoverClip(AudioClip vaactorClip)
+        public static AudioClip UseEarthmoverClip(AudioClip earthmoverVAClip)
         {
             switch (CurrentActor)
             {
-                case UltraVoicePlugin.EarthmoverVoiceActor.VAActor:
-                    return vaactorClip;
+                case UltraVoicePlugin.EarthmoverVoiceActor.EarthmoverVA:
+                    return earthmoverVAClip;
                 default:
-                    return vaactorClip;
+                    return earthmoverVAClip;
             }
         }
 
-        public static float UseEarthmoverDelay(float vaactorDelay)
+        public static float UseEarthmoverDelay(float earthmoverVADelay)
         {
             switch (CurrentActor)
             {
-                case UltraVoicePlugin.EarthmoverVoiceActor.VAActor:
-                    return vaactorDelay;
+                case UltraVoicePlugin.EarthmoverVoiceActor.EarthmoverVA:
+                    return earthmoverVADelay;
                 default:
-                    return vaactorDelay;
+                    return earthmoverVADelay;
             }
         }
 #endregion
@@ -138,15 +138,15 @@ namespace UltraVoice.Characters
 
         public static void LoadVoiceLines(BepInEx.Logging.ManualLogSource logger)
         {
-            IntroClip = UltraVoicePlugin.LoadClip("Earthmover.Rotund.em_Intro.wav");
-            ShootClip = UltraVoicePlugin.LoadClip("Earthmover.Rotund.em_Shoot.wav");
-            DeathClip = UltraVoicePlugin.LoadClip("Earthmover.Rotund.em_Death.wav");
-            IdolClip = UltraVoicePlugin.LoadClip("Earthmover.Rotund.em_Idol.wav");
-            BloodVentClip = UltraVoicePlugin.LoadClip("Earthmover.Rotund.em_BloodVent.wav");
-            DefenseSystemClip = UltraVoicePlugin.LoadClip("Earthmover.Rotund.em_DefenseSystem.wav");
-            BloodFloodClip = UltraVoicePlugin.LoadClip("Earthmover.Rotund.em_BloodFlood.wav");
-            BrainBattleClip = UltraVoicePlugin.LoadClip("Earthmover.Rotund.em_BrainBattle.wav");
-            BrainKilledClip = UltraVoicePlugin.LoadClip("Earthmover.Rotund.em_BrainKilled.wav");
+            IntroClip = UltraVoicePlugin.LoadClip("Earthmover.EarthmoverVA.em_Intro.wav");
+            ShootClip = UltraVoicePlugin.LoadClip("Earthmover.EarthmoverVA.em_Shoot.wav");
+            DeathClip = UltraVoicePlugin.LoadClip("Earthmover.EarthmoverVA.em_Death.wav");
+            IdolClip = UltraVoicePlugin.LoadClip("Earthmover.EarthmoverVA.em_Idol.wav");
+            BloodVentClip = UltraVoicePlugin.LoadClip("Earthmover.EarthmoverVA.em_BloodVent.wav");
+            DefenseSystemClip = UltraVoicePlugin.LoadClip("Earthmover.EarthmoverVA.em_DefenseSystem.wav");
+            BloodFloodClip = UltraVoicePlugin.LoadClip("Earthmover.EarthmoverVA.em_BloodFlood.wav");
+            BrainBattleClip = UltraVoicePlugin.LoadClip("Earthmover.EarthmoverVA.em_BrainBattle.wav");
+            BrainKilledClip = UltraVoicePlugin.LoadClip("Earthmover.EarthmoverVA.em_BrainKilled.wav");
             /*
             IntroClipTondar = UltraVoicePlugin.LoadClip("Earthmover.Tondar.em_Intro.wav");
             ShootClipTondar = UltraVoicePlugin.LoadClip("Earthmover.Tondar.em_Shoot.wav");
