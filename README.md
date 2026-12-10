@@ -24,11 +24,6 @@ UltraVoz requiere descargar [BepInEx](https://thunderstore.io/c/ultrakill/p/BepI
 
 Para una experiencia en español completa, recomendamos instalar la traducción [ULTRAESPAÑOL](https://thunderstore.io/c/ultrakill/p/UltraEspTeam/ULTRAESPANOL_o_UltraEsp). ¡No obstante, esto no es obligatorio! El mod funcionará sin problemas.
 
-## ‼️ Problemas conocidos
-Algunos ajustes de enemigos están presentes en los menús de PluginConfigurator **pese a no estar implementados actualmente**. <br />Todo enemigo que aparezca en estas listas tendrá el texto **«(NO IMPLEMENTADO)»**. 
-
-La versión 0.1.0 del mod solo añade líneas al **Espadachín**, y estos ajustes se dejaron como tal debido a que quitarlos causa efectos secundarios incómodos en otras partes del juego. ¡Mil disculpas por ello! 
-
 ## Créditos y agradecimientos
 (¡Los créditos a los actores de voz también están disponibles en la sección de Contenido!)
 
@@ -95,11 +90,6 @@ Some enemies may have multiple voice actors! You can pick your favorite through 
 UltraVoz requires [BepInEx](https://thunderstore.io/c/ultrakill/p/BepInEx/BepInExPack/) and [PluginConfigurator](https://thunderstore.io/c/ultrakill/p/EternalsTeam/PluginConfigurator/) to function.
 
 It is recommended to install the [ULTRAESPAÑOL](https://thunderstore.io/c/ultrakill/p/UltraEspTeam/ULTRAESPANOL_o_UltraEsp) localization for a complete Spanish experience. However, this is not needed for the mod to work!
-
-## ‼️ Known Issues
-Settings for certain enemies are present in the PluginConfigurator menus **despite not being currently supported**. <br />Every enemy like this will have a **“(NOT IMPLEMENTED)”** clarification.
-
-Version 0.1.0 only adds lines for the **Swordsmachine**, and these settings were left because removing them causes awkward side effects across other parts of the game. We apologize for these inconveniences. 
 
 ## Credits and Special Thanks
 (The credits for the voice actors are also available in the "Content" section!)
