@@ -12,10 +12,10 @@ namespace UltraVoice.Characters
 
         public static void LoadVoiceLines(BepInEx.Logging.ManualLogSource logger)
         {
-            ChatterClips = UltraVoicePlugin.LoadClips("Stray.Mel.str_Chatter{0}.wav", 3);
+            ChatterClips = UltraVoicePlugin.LoadClips("Stray.StrayVA.str_Chatter{0}.wav", 3);
 
-            AttackClip = UltraVoicePlugin.LoadClip("Stray.Mel.str_Attack.wav");
-            DeathClip = UltraVoicePlugin.LoadClip("Stray.Mel.str_Death.wav");
+            AttackClip = UltraVoicePlugin.LoadClip("Stray.StrayVA.str_Attack.wav");
+            DeathClip = UltraVoicePlugin.LoadClip("Stray.StrayVA.str_Death.wav");
 
             logger.LogInfo("Stray voice lines loaded successfully!");
         }

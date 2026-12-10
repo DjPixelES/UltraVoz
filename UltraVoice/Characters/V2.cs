@@ -92,7 +92,8 @@ namespace UltraVoice.Characters
         public static bool V2SecondVoiceRestartPlayed = false;
         public static bool V2DeathPlayed = false;
 
-        public static AudioClip UseV2Clip(AudioClip rubyClip, AudioClip caszuClip)
+#region PROCEDIMIENTOS QUE SELECCIONAN LOS ARCHIVOS ORIGINALES
+        /* public static AudioClip UseV2Clip(AudioClip rubyClip, AudioClip caszuClip)
         {
             return UltraVoicePlugin.V2VoiceActorField != null && UltraVoicePlugin.V2VoiceActorField.value == UltraVoicePlugin.V2VoiceActor.Cazsu
                 ? caszuClip
@@ -104,28 +105,45 @@ namespace UltraVoice.Characters
             return UltraVoicePlugin.V2VoiceActorField != null && UltraVoicePlugin.V2VoiceActorField.value == UltraVoicePlugin.V2VoiceActor.Cazsu
                 ? caszuClips
                 : rubyClips;
+        } */
+#endregion
+
+#region PROCEDIMIENTOS QUE SELECCIONAN LOS ARCHIVOS NUEVOS
+        public static AudioClip UseV2Clip(AudioClip v2VAClip)
+        {
+            return UltraVoicePlugin.V2VoiceActorField != null && UltraVoicePlugin.V2VoiceActorField.value == UltraVoicePlugin.V2VoiceActor.V2VA
+                ? v2VAClip
+                : v2VAClip;
         }
+
+        public static AudioClip[] UseV2Clips(AudioClip[] v2VAClips)
+        {
+            return UltraVoicePlugin.V2VoiceActorField != null && UltraVoicePlugin.V2VoiceActorField.value == UltraVoicePlugin.V2VoiceActor.V2VA
+                ? v2VAClips
+                : v2VAClips;
+        }
+#endregion
 
         public static void LoadVoiceLines(BepInEx.Logging.ManualLogSource logger)
         {
-            IntroFirstClip = UltraVoicePlugin.LoadClip("V2.Ruby.v2_IntroFirst.wav");
-            IntroFirstRestartClip = UltraVoicePlugin.LoadClip("V2.Ruby.v2_RestartIntroFirst.wav");
-            IntroSecondClip = UltraVoicePlugin.LoadClip("V2.Ruby.v2_IntroSecond.wav");
-            IntroSecondRestartClip = UltraVoicePlugin.LoadClip("V2.Ruby.v2_RestartIntroSecond.wav");
+            IntroFirstClip = UltraVoicePlugin.LoadClip("V2.V2VA.v2_IntroFirst.wav");
+            IntroFirstRestartClip = UltraVoicePlugin.LoadClip("V2.V2VA.v2_RestartIntroFirst.wav");
+            IntroSecondClip = UltraVoicePlugin.LoadClip("V2.V2VA.v2_IntroSecond.wav");
+            IntroSecondRestartClip = UltraVoicePlugin.LoadClip("V2.V2VA.v2_RestartIntroSecond.wav");
 
-            FastDefeatClip = UltraVoicePlugin.LoadClip("V2.Ruby.v2_FastDefeat.wav");
-            DefeatClip = UltraVoicePlugin.LoadClip("V2.Ruby.v2_Defeat.wav");
-            DeathClip = UltraVoicePlugin.LoadClip("V2.Ruby.v2_Death.wav");
-            FlailingClip = UltraVoicePlugin.LoadClip("V2.Ruby.v2_Flailing.wav");
-            EnragePatienceClip = UltraVoicePlugin.LoadClip("V2.Ruby.v2_EnragePatience.wav");
-            EnragePunchedClip = UltraVoicePlugin.LoadClip("V2.Ruby.v2_EnragePunched.wav");
-            EscapingClip = UltraVoicePlugin.LoadClip("V2.Ruby.v2_Escaping.wav");
+            FastDefeatClip = UltraVoicePlugin.LoadClip("V2.V2VA.v2_FastDefeat.wav");
+            DefeatClip = UltraVoicePlugin.LoadClip("V2.V2VA.v2_Defeat.wav");
+            DeathClip = UltraVoicePlugin.LoadClip("V2.V2VA.v2_Death.wav");
+            FlailingClip = UltraVoicePlugin.LoadClip("V2.V2VA.v2_Flailing.wav");
+            EnragePatienceClip = UltraVoicePlugin.LoadClip("V2.V2VA.v2_EnragePatience.wav");
+            EnragePunchedClip = UltraVoicePlugin.LoadClip("V2.V2VA.v2_EnragePunched.wav");
+            EscapingClip = UltraVoicePlugin.LoadClip("V2.V2VA.v2_Escaping.wav");
 
-            ChatterClips = UltraVoicePlugin.LoadClips("V2.Ruby.v2_Chatter{0}.wav", 5);
-            ChatterPissedClips = UltraVoicePlugin.LoadClips("V2.Ruby.v2_ChatterPissed{0}.wav", 5);
-            PainClips = UltraVoicePlugin.LoadClips("V2.Ruby.v2_Pain{0}.wav", 5);
+            ChatterClips = UltraVoicePlugin.LoadClips("V2.V2VA.v2_Chatter{0}.wav", 5);
+            ChatterPissedClips = UltraVoicePlugin.LoadClips("V2.V2VA.v2_ChatterPissed{0}.wav", 5);
+            PainClips = UltraVoicePlugin.LoadClips("V2.V2VA.v2_Pain{0}.wav", 5);
 
-            IntroFirstClipCazsu = UltraVoicePlugin.LoadClip("V2.Cazsu.v2_IntroFirst.wav");
+            /* IntroFirstClipCazsu = UltraVoicePlugin.LoadClip("V2.Cazsu.v2_IntroFirst.wav");
             IntroFirstRestartClipCazsu = UltraVoicePlugin.LoadClip("V2.Cazsu.v2_RestartIntroFirst.wav");
             IntroSecondClipCazsu = UltraVoicePlugin.LoadClip("V2.Cazsu.v2_IntroSecond.wav");
             IntroSecondRestartClipCazsu = UltraVoicePlugin.LoadClip("V2.Cazsu.v2_RestartIntroSecond.wav");
@@ -140,7 +158,7 @@ namespace UltraVoice.Characters
 
             ChatterClipsCazsu = UltraVoicePlugin.LoadClips("V2.Cazsu.v2_Chatter{0}.wav", 5);
             ChatterPissedClipsCazsu = UltraVoicePlugin.LoadClips("V2.Cazsu.v2_ChatterPissed{0}.wav", 5);
-            PainClipsCazsu = UltraVoicePlugin.LoadClips("V2.Cazsu.v2_Pain{0}.wav", 5);
+            PainClipsCazsu = UltraVoicePlugin.LoadClips("V2.Cazsu.v2_Pain{0}.wav", 5); */
 
             logger.LogInfo("V2 voice lines loaded successfully!");
         }
@@ -176,7 +194,7 @@ namespace UltraVoice.Characters
         {
             yield return new WaitForSeconds(0.9f);
 
-            AudioClip clip = V2Character.UseV2Clip(V2Character.IntroFirstClip, V2Character.IntroFirstClipCazsu);
+            AudioClip clip = V2Character.UseV2Clip(V2Character.IntroFirstClip);
 
             V2Character.V2IntroTime = Time.time;
             VoiceManager.spawnVoiceEndTimes[v2] = Time.time + clip.length;
@@ -217,7 +235,7 @@ namespace UltraVoice.Characters
 
             yield return new WaitForSeconds(0.75f);
 
-            AudioClip clip = V2Character.UseV2Clip(V2Character.IntroFirstRestartClip, V2Character.IntroFirstRestartClipCazsu);
+            AudioClip clip = V2Character.UseV2Clip(V2Character.IntroFirstRestartClip);
 
             var src = VoiceManager.CreateVoiceSource(
                 v2,
@@ -241,7 +259,7 @@ namespace UltraVoice.Characters
             if (SceneManager.GetActiveScene().name != V2Character.GreedClimaxSceneName)
                 yield break;
 
-            AudioClip clip = V2Character.UseV2Clip(V2Character.IntroSecondRestartClip, V2Character.IntroSecondRestartClipCazsu);
+            AudioClip clip = V2Character.UseV2Clip(V2Character.IntroSecondRestartClip);
 
             var src = VoiceManager.CreateVoiceSource(
                 v2,
@@ -333,7 +351,7 @@ namespace UltraVoice.Characters
         static void PlayFastDefeat(V2 v2)
         {
             V2Character.PlayScriptedLine(v2, "V2FastDefeat",
-                V2Character.UseV2Clip(V2Character.FastDefeatClip, V2Character.FastDefeatClipCazsu),
+                V2Character.UseV2Clip(V2Character.FastDefeatClip),
                 "Enough!", true,
                 (1.5f, "You've proven your point...")
             );
@@ -349,7 +367,7 @@ namespace UltraVoice.Characters
             VoiceManager.CreateVoiceSource(
                 v2,
                 "V2Defeat",
-                V2Character.UseV2Clip(V2Character.DefeatClip, V2Character.DefeatClipCazsu),
+                V2Character.UseV2Clip(V2Character.DefeatClip),
                 "This isn't over! Mark my words...",
                 true
             );
@@ -365,7 +383,7 @@ namespace UltraVoice.Characters
             VoiceManager.CreateVoiceSource(
                 v2,
                 "V2Escape",
-                V2Character.UseV2Clip(V2Character.EscapingClip, V2Character.EscapingClipCazsu),
+                V2Character.UseV2Clip(V2Character.EscapingClip),
                 "I won't give you the PLEASURE of killing me!",
                 true
             );
@@ -381,7 +399,7 @@ namespace UltraVoice.Characters
             VoiceManager.CreateVoiceSource(
                 v2.transform,
                 "V2Realization",
-                V2Character.UseV2Clip(V2Character.FlailingClip, V2Character.FlailingClipCazsu),
+                V2Character.UseV2Clip(V2Character.FlailingClip),
                 "No... NO!",
                 true
             );
@@ -423,7 +441,7 @@ namespace UltraVoice.Characters
             if (__instance.enraged)
                 return;
 
-            AudioClip clip = V2Character.UseV2Clip(V2Character.EnragePunchedClip, V2Character.EnragePunchedClipCazsu);
+            AudioClip clip = V2Character.UseV2Clip(V2Character.EnragePunchedClip);
 
             VoiceManager.CreateVoiceSource(__instance, "V2Enrage", clip, "EXCUSE ME?!", true);
         }
@@ -440,7 +458,7 @@ namespace UltraVoice.Characters
             VoiceManager.CreateVoiceSource(
                 __instance,
                 "V2Enrage",
-                V2Character.UseV2Clip(V2Character.EnragePatienceClip, V2Character.EnragePatienceClipCazsu),
+                V2Character.UseV2Clip(V2Character.EnragePatienceClip),
                 "COME HERE!"
             );
         }
@@ -474,7 +492,7 @@ namespace UltraVoice.Characters
             V2Character.V2CutsceneVoicePlayed = true;
 
             V2Character.PlayScriptedLine(v2, "V2Cutscene",
-                V2Character.UseV2Clip(V2Character.IntroSecondClip, V2Character.IntroSecondClipCazsu),
+                V2Character.UseV2Clip(V2Character.IntroSecondClip),
                 "There you are.", false,
                 (1.25f, "I was wondering how long you'd keep my arm..."),
                 (2.75f, "Don't worry, I'll pry it off you myself.")
@@ -516,7 +534,7 @@ namespace UltraVoice.Characters
             VoiceManager.CreateVoiceSource(
                 __instance.transform,
                 "V2Death",
-                V2Character.UseV2Clip(V2Character.DeathClip, V2Character.DeathClipCazsu),
+                V2Character.UseV2Clip(V2Character.DeathClip),
                 "NOOOOOOO!",
                 true,
                 VoiceManager.GetEnemyTypeColor(EnemyType.V2)

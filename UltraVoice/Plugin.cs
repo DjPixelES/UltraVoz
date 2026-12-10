@@ -193,8 +193,9 @@ namespace UltraVoice
 
         public enum SentryVoiceActor
         {
-            Noto,
-            Goober
+            SentryVA
+            /* Noto,
+            Goober */
         }
 
         public enum GuttertankVoiceActor
@@ -229,15 +230,17 @@ namespace UltraVoice
 
         public enum V1VoiceActor
         {
-            Cyberlord,
+            V1VA
+            /* Cyberlord,
             Noto,
-            HashCap
+            HashCap */
         }
 
         public enum V2VoiceActor
         {
-            Ruby,
-            Cazsu
+            V2VA
+            /* Ruby,
+            Cazsu */
         }
 
         public enum IdolVoiceActor
@@ -249,20 +252,23 @@ namespace UltraVoice
 
         public enum VirtueVoiceActor
         {
-            Noto,
-            Virchew
+            VirtueVA
+            /* Noto,
+            Virchew */
         }
 
         public enum MirrorReaperVoiceActor
         {
-            Noto,
-            Rotund
+            MirrorReaperVA
+            /* Noto,
+            Rotund */
         }
 
         public enum ShopTerminalVoiceActor
         {
-            Bouncy,
-            Goober
+            TerminalVA
+            /* Bouncy,
+            Goober */
         }
 
         public enum EarthmoverVoiceActor

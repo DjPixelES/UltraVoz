@@ -26,15 +26,15 @@ namespace UltraVoice.Characters
 
         public static void LoadVoiceLines(BepInEx.Logging.ManualLogSource logger)
         {
-            ChatterClips = UltraVoicePlugin.LoadClips("Leviathan.Noto.lev_Chatter{0}.wav", 5);
+            ChatterClips = UltraVoicePlugin.LoadClips("Leviathan.LeviathanVA.lev_Chatter{0}.wav", 5);
 
-            BiteClip = UltraVoicePlugin.LoadClip("Leviathan.Noto.lev_Bite.wav");
-            BiteWindupClip = UltraVoicePlugin.LoadClip("Leviathan.Noto.lev_BiteWindup.wav");
-            ParryClip = UltraVoicePlugin.LoadClip("Leviathan.Noto.lev_Parried.wav");
-            RoarClip = UltraVoicePlugin.LoadClip("Leviathan.Noto.lev_Roar.wav");
-            IntroRoarClip = UltraVoicePlugin.LoadClip("Leviathan.Noto.lev_IntroRoar.wav");
-            DeathClip = UltraVoicePlugin.LoadClip("Leviathan.Noto.lev_Death.wav");
-            DeathEndClip = UltraVoicePlugin.LoadClip("Leviathan.Noto.lev_DeathEnd.wav");
+            BiteClip = UltraVoicePlugin.LoadClip("Leviathan.LeviathanVA.lev_Bite.wav");
+            BiteWindupClip = UltraVoicePlugin.LoadClip("Leviathan.LeviathanVA.lev_BiteWindup.wav");
+            ParryClip = UltraVoicePlugin.LoadClip("Leviathan.LeviathanVA.lev_Parried.wav");
+            RoarClip = UltraVoicePlugin.LoadClip("Leviathan.LeviathanVA.lev_Roar.wav");
+            IntroRoarClip = UltraVoicePlugin.LoadClip("Leviathan.LeviathanVA.lev_IntroRoar.wav");
+            DeathClip = UltraVoicePlugin.LoadClip("Leviathan.LeviathanVA.lev_Death.wav");
+            DeathEndClip = UltraVoicePlugin.LoadClip("Leviathan.LeviathanVA.lev_DeathEnd.wav");
 
             logger.LogInfo("Leviathan voice lines loaded successfully!");
         }

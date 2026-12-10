@@ -12,10 +12,10 @@ namespace UltraVoice.Characters
 
         public static void LoadVoiceLines(BepInEx.Logging.ManualLogSource logger)
         {
-            ChatterClips = UltraVoicePlugin.LoadClips("Soldier.Lemen.sol_Chatter{0}.wav", 3);
+            ChatterClips = UltraVoicePlugin.LoadClips("Soldier.SoldierVA.sol_Chatter{0}.wav", 3);
 
-            AttackClip = UltraVoicePlugin.LoadClip("Soldier.Lemen.sol_Attack.wav");
-            DeathClip = UltraVoicePlugin.LoadClip("Soldier.Lemen.sol_Death.wav");
+            AttackClip = UltraVoicePlugin.LoadClip("Soldier.SoldierVA.sol_Attack.wav");
+            DeathClip = UltraVoicePlugin.LoadClip("Soldier.SoldierVA.sol_Death.wav");
 
             logger.LogInfo("Soldier voice lines loaded successfully!");
         }

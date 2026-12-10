@@ -40,30 +40,39 @@ namespace UltraVoice.Characters
             "FIND THEM!",
             "SEEK THEM OUT!"
         };
-
-        public static AudioClip[] UseMirrorReaperClips(AudioClip[] notoClips, AudioClip[] rotundClips)
+#region PROCEDIMIENTOS QUE SELECCIONAN LOS ARCHIVOS ORIGINALES
+        /* public static AudioClip[] UseMirrorReaperClips(AudioClip[] notoClips, AudioClip[] rotundClips)
         {
             return UltraVoicePlugin.MirrorReaperVoiceActorField != null && UltraVoicePlugin.MirrorReaperVoiceActorField.value == UltraVoicePlugin.MirrorReaperVoiceActor.Rotund
                 ? rotundClips
                 : notoClips;
+        } */
+#endregion
+#region PROCEDIMIENTOS QUE SELECCIONAN LOS ARCHIVOS NUEVOS
+        public static AudioClip[] UseMirrorReaperClips(AudioClip[] mirrorreaperVAClips)
+        {
+            return UltraVoicePlugin.MirrorReaperVoiceActorField != null && UltraVoicePlugin.MirrorReaperVoiceActorField.value == UltraVoicePlugin.MirrorReaperVoiceActor.MirrorReaperVA
+                ? mirrorreaperVAClips
+                : mirrorreaperVAClips;
         }
+#endregion
 
         public static void LoadVoiceLines(BepInEx.Logging.ManualLogSource logger)
         {
             SpawnClips = new AudioClip[]
             {
-                UltraVoicePlugin.LoadClip("MirrorReaper.Noto.mr_SpawnSpecial.wav"),
-                UltraVoicePlugin.LoadClip("MirrorReaper.Noto.mr_Spawn1.wav"),
-                UltraVoicePlugin.LoadClip("MirrorReaper.Noto.mr_Spawn2.wav"),
-                UltraVoicePlugin.LoadClip("MirrorReaper.Noto.mr_Spawn3.wav"),
+                UltraVoicePlugin.LoadClip("MirrorReaper.MirrorReaperVA.mr_SpawnSpecial.wav"),
+                UltraVoicePlugin.LoadClip("MirrorReaper.MirrorReaperVA.mr_Spawn1.wav"),
+                UltraVoicePlugin.LoadClip("MirrorReaper.MirrorReaperVA.mr_Spawn2.wav"),
+                UltraVoicePlugin.LoadClip("MirrorReaper.MirrorReaperVA.mr_Spawn3.wav"),
             };
 
-            LaughClips = UltraVoicePlugin.LoadClips("MirrorReaper.Noto.mr_Laugh{0}.wav", 3);
-            MirrorTauntClips = UltraVoicePlugin.LoadClips("MirrorReaper.Noto.mr_MirrorTaunt{0}.wav", 3);
-            PuppetHandClips = UltraVoicePlugin.LoadClips("MirrorReaper.Noto.mr_PuppetHand{0}.wav", 4);
-            DeathClips = UltraVoicePlugin.LoadClips("MirrorReaper.Noto.mr_Death{0}.wav", 3);
+            LaughClips = UltraVoicePlugin.LoadClips("MirrorReaper.MirrorReaperVA.mr_Laugh{0}.wav", 3);
+            MirrorTauntClips = UltraVoicePlugin.LoadClips("MirrorReaper.MirrorReaperVA.mr_MirrorTaunt{0}.wav", 3);
+            PuppetHandClips = UltraVoicePlugin.LoadClips("MirrorReaper.MirrorReaperVA.mr_PuppetHand{0}.wav", 4);
+            DeathClips = UltraVoicePlugin.LoadClips("MirrorReaper.MirrorReaperVA.mr_Death{0}.wav", 3);
 
-            SpawnClipsRotund = new AudioClip[]
+            /* SpawnClipsRotund = new AudioClip[]
             {
                 UltraVoicePlugin.LoadClip("MirrorReaper.Rotund.mr_SpawnSpecial.wav"),
                 UltraVoicePlugin.LoadClip("MirrorReaper.Rotund.mr_Spawn1.wav"),
@@ -74,7 +83,7 @@ namespace UltraVoice.Characters
             LaughClipsRotund = UltraVoicePlugin.LoadClips("MirrorReaper.Rotund.mr_Laugh{0}.wav", 3);
             MirrorTauntClipsRotund = UltraVoicePlugin.LoadClips("MirrorReaper.Rotund.mr_MirrorTaunt{0}.wav", 3);
             PuppetHandClipsRotund = UltraVoicePlugin.LoadClips("MirrorReaper.Rotund.mr_PuppetHand{0}.wav", 4);
-            DeathClipsRotund = UltraVoicePlugin.LoadClips("MirrorReaper.Rotund.mr_Death{0}.wav", 3);
+            DeathClipsRotund = UltraVoicePlugin.LoadClips("MirrorReaper.Rotund.mr_Death{0}.wav", 3); */
 
             logger.LogInfo("Mirror Reaper voice lines loaded successfully!");
         }
@@ -89,13 +98,13 @@ namespace UltraVoice.Characters
 
             if (reaper.inMirrorPhase)
                 VoiceManager.PlayRandomVoice(reaper, "MirrorReaper",
-                    UseMirrorReaperClips(MirrorTauntClips, MirrorTauntClipsRotund),
+                    UseMirrorReaperClips(MirrorTauntClips),
                     MirrorTauntSubs,
                     randomPitch: true
                 );
             else
                 VoiceManager.PlayRandomVoice(reaper, "MirrorReaper",
-                    UseMirrorReaperClips(LaughClips, LaughClipsRotund),
+                    UseMirrorReaperClips(LaughClips),
                     null,
                     randomPitch: true
                 );
@@ -121,7 +130,7 @@ namespace UltraVoice.Characters
             VoiceManager.enemySpawnTimes[reaper] = Time.time;
 
             VoiceManager.PlayRandomVoice(reaper, "MirrorReaper",
-                MirrorReaperCharacter.UseMirrorReaperClips(MirrorReaperCharacter.SpawnClips, MirrorReaperCharacter.SpawnClipsRotund),
+                MirrorReaperCharacter.UseMirrorReaperClips(MirrorReaperCharacter.SpawnClips),
                 MirrorReaperCharacter.SpawnSubs,
                 randomPitch: true
             );
@@ -142,7 +151,7 @@ namespace UltraVoice.Characters
             VoiceManager.enemySpawnTimes[__instance] = Time.time;
 
             VoiceManager.PlayRandomVoice(__instance, "MirrorReaper",
-                MirrorReaperCharacter.UseMirrorReaperClips(MirrorReaperCharacter.SpawnClips, MirrorReaperCharacter.SpawnClipsRotund),
+                MirrorReaperCharacter.UseMirrorReaperClips(MirrorReaperCharacter.SpawnClips),
                 MirrorReaperCharacter.SpawnSubs,
                 randomPitch: true
             );
@@ -187,7 +196,7 @@ namespace UltraVoice.Characters
                 return;
 
             VoiceManager.PlayRandomVoice(__instance, "MirrorReaper",
-                MirrorReaperCharacter.UseMirrorReaperClips(MirrorReaperCharacter.PuppetHandClips, MirrorReaperCharacter.PuppetHandClipsRotund),
+                MirrorReaperCharacter.UseMirrorReaperClips(MirrorReaperCharacter.PuppetHandClips),
                 MirrorReaperCharacter.PuppetHandSubs,
                 interrupt: true,
                 randomPitch: true
@@ -203,7 +212,7 @@ namespace UltraVoice.Characters
             if (!UltraVoicePlugin.MirrorReaperVoiceEnabled.value) return;
 
             VoiceManager.PlayRandomVoice(__instance, "MirrorReaper",
-                MirrorReaperCharacter.UseMirrorReaperClips(MirrorReaperCharacter.DeathClips, MirrorReaperCharacter.DeathClipsRotund),
+                MirrorReaperCharacter.UseMirrorReaperClips(MirrorReaperCharacter.DeathClips),
                 null,
                 true,
                 randomPitch: true

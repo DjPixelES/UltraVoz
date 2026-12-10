@@ -451,11 +451,41 @@ namespace UltraVoice.Characters
             V2EscapeClipHashCap = UltraVoicePlugin.LoadClip("V1.HashCap.v1_V2Escape.wav");
             V2CowardClipHashCap = UltraVoicePlugin.LoadClip("V1.HashCap.v1_V2Coward.wav");
 
-            ApplyVoiceActor();
+            KillClips = UltraVoicePlugin.LoadClips("V1.V1VA.v1_Kill{0}.wav", 9);
+            MultikillClips = UltraVoicePlugin.LoadClips("V1.V1VA.v1_Multikill{0}.wav", 7);
+            BosskillClips = UltraVoicePlugin.LoadClips("V1.V1VA.v1_Bosskill{0}.wav", 7);
+            HeadshotClips = UltraVoicePlugin.LoadClips("V1.V1VA.v1_Headshot{0}.wav", 5);
+            AirshotClips = UltraVoicePlugin.LoadClips("V1.V1VA.v1_Airshot{0}.wav", 3);
+            EnvironmentalClips = UltraVoicePlugin.LoadClips("V1.V1VA.v1_Environmental{0}.wav", 6);
+            MaxStyleClips = UltraVoicePlugin.LoadClips("V1.V1VA.v1_MaxStyle{0}.wav", 4);
+            RankLowClips = UltraVoicePlugin.LoadClips("V1.V1VA.v1_RankLow{0}.wav", 4);
+            RankHighClips = UltraVoicePlugin.LoadClips("V1.V1VA.v1_RankHigh{0}.wav", 4);
+            RankPClips = UltraVoicePlugin.LoadClips("V1.V1VA.v1_RankP{0}.wav", 4);
+            ParryClips = UltraVoicePlugin.LoadClips("V1.V1VA.v1_Parry{0}.wav", 6);
+            DeathClips = UltraVoicePlugin.LoadClips("V1.V1VA.v1_Death{0}.wav", 4);
+            EnrageClips = UltraVoicePlugin.LoadClips("V1.V1VA.v1_Enrage{0}.wav", 5);
+            NewWeaponClips = UltraVoicePlugin.LoadClips("V1.V1VA.v1_NewWeapon{0}.wav", 6);
+            PurchaseClips = UltraVoicePlugin.LoadClips("V1.V1VA.v1_Purchase{0}.wav", 3);
+            SkullPickupClips = UltraVoicePlugin.LoadClips("V1.V1VA.v1_SkullPickup{0}.wav", 5);
+            CheckpointClips = UltraVoicePlugin.LoadClips("V1.V1VA.v1_Checkpoint{0}.wav", 5);
+            RespawnClips = UltraVoicePlugin.LoadClips("V1.V1VA.v1_Respawn{0}.wav", 5);
+            SecretOrbClips = UltraVoicePlugin.LoadClips("V1.V1VA.v1_SecretOrb{0}.wav", 5);
+            CrushedClips = UltraVoicePlugin.LoadClips("V1.V1VA.v1_Crushed{0}.wav", 4);
+            RicoshotClips = UltraVoicePlugin.LoadClips("V1.V1VA.v1_Ricoshot{0}.wav", 4);
+            LevelStartClips = UltraVoicePlugin.LoadClips("V1.V1VA.v1_LevelStartNormal{0}.wav", 7);
+            LevelStartBossClips = UltraVoicePlugin.LoadClips("V1.V1VA.v1_LevelStartBoss{0}.wav", 7);
+            DualWieldClips = UltraVoicePlugin.LoadClips("V1.V1VA.v1_DualWield{0}.wav", 4);
+            BosskillV2Clip = UltraVoicePlugin.LoadClip("V1.V1VA.v1_BosskillV2.wav");
+            BosskillEarthmoverClip = UltraVoicePlugin.LoadClip("V1.V1VA.v1_BosskillEarthmover.wav");
+            V2EscapeClip = UltraVoicePlugin.LoadClip("V1.V1VA.v1_V2Escape.wav");
+            V2CowardClip = UltraVoicePlugin.LoadClip("V1.V1VA.v1_V2Coward.wav");
+
+            ApplyVoiceActorES();
 
             logger.LogInfo("V1 voice lines loaded successfully!");
         }
 
+        //APLICADOR DE VOCES ORIGINALES
         public static void ApplyVoiceActor()
         {
             UltraVoicePlugin.V1VoiceActor actor = UltraVoicePlugin.V1VoiceActorField != null
@@ -493,6 +523,43 @@ namespace UltraVoice.Characters
             BosskillEarthmoverClip = hashcap ? BosskillEarthmoverClipHashCap : noto ? BosskillEarthmoverClipNoto : BosskillEarthmoverClipCyberlord;
             V2EscapeClip = hashcap ? V2EscapeClipHashCap : noto ? V2EscapeClipNoto : V2EscapeClipCyberlord;
             V2CowardClip = hashcap ? V2CowardClipHashCap : noto ? V2CowardClipNoto : V2CowardClipCyberlord;
+        }
+
+        //APLICADOR DE VOCES EN ESPAÑOL
+        public static void ApplyVoiceActorES()
+        {
+            UltraVoicePlugin.V1VoiceActor actor = UltraVoicePlugin.V1VoiceActorField != null
+                ? UltraVoicePlugin.V1VoiceActorField.value
+                : UltraVoicePlugin.V1VoiceActor.V1VA;
+
+            /* KillClips = hashcap ? KillClipsHashCap : noto ? KillClipsNoto : KillClipsCyberlord;
+            MultikillClips = hashcap ? MultikillClipsHashCap : noto ? MultikillClipsNoto : MultikillClipsCyberlord;
+            BosskillClips = hashcap ? BosskillClipsHashCap : noto ? BosskillClipsNoto : BosskillClipsCyberlord;
+            HeadshotClips = hashcap ? HeadshotClipsHashCap : noto ? HeadshotClipsNoto : HeadshotClipsCyberlord;
+            AirshotClips = hashcap ? AirshotClipsHashCap : noto ? AirshotClipsNoto : AirshotClipsCyberlord;
+            EnvironmentalClips = hashcap ? EnvironmentalClipsHashCap : noto ? EnvironmentalClipsNoto : EnvironmentalClipsCyberlord;
+            MaxStyleClips = hashcap ? MaxStyleClipsHashCap : noto ? MaxStyleClipsNoto : MaxStyleClipsCyberlord;
+            RankLowClips = hashcap ? RankLowClipsHashCap : noto ? RankLowClipsNoto : RankLowClipsCyberlord;
+            RankHighClips = hashcap ? RankHighClipsHashCap : noto ? RankHighClipsNoto : RankHighClipsCyberlord;
+            RankPClips = hashcap ? RankPClipsHashCap : noto ? RankPClipsNoto : RankPClipsCyberlord;
+            ParryClips = hashcap ? ParryClipsHashCap : noto ? ParryClipsNoto : ParryClipsCyberlord;
+            DeathClips = hashcap ? DeathClipsHashCap : noto ? DeathClipsNoto : DeathClipsCyberlord;
+            EnrageClips = hashcap ? EnrageClipsHashCap : noto ? EnrageClipsNoto : EnrageClipsCyberlord;
+            NewWeaponClips = hashcap ? NewWeaponClipsHashCap : noto ? NewWeaponClipsNoto : NewWeaponClipsCyberlord;
+            PurchaseClips = hashcap ? PurchaseClipsHashCap : noto ? PurchaseClipsNoto : PurchaseClipsCyberlord;
+            SkullPickupClips = hashcap ? SkullPickupClipsHashCap : noto ? SkullPickupClipsNoto : SkullPickupClipsCyberlord;
+            CheckpointClips = hashcap ? CheckpointClipsHashCap : noto ? CheckpointClipsNoto : CheckpointClipsCyberlord;
+            RespawnClips = hashcap ? RespawnClipsHashCap : noto ? RespawnClipsNoto : RespawnClipsCyberlord;
+            SecretOrbClips = hashcap ? SecretOrbClipsHashCap : noto ? SecretOrbClipsNoto : SecretOrbClipsCyberlord;
+            CrushedClips = hashcap ? CrushedClipsHashCap : noto ? CrushedClipsNoto : CrushedClipsCyberlord;
+            RicoshotClips = hashcap ? RicoshotClipsHashCap : noto ? RicoshotClipsNoto : RicoshotClipsCyberlord;
+            LevelStartClips = hashcap ? LevelStartClipsHashCap : noto ? LevelStartClipsNoto : LevelStartClipsCyberlord;
+            LevelStartBossClips = hashcap ? LevelStartBossClipsHashCap : noto ? LevelStartBossClipsNoto : LevelStartBossClipsCyberlord;
+            DualWieldClips = hashcap ? DualWieldClipsHashCap : noto ? DualWieldClipsNoto : DualWieldClipsCyberlord;
+            BosskillV2Clip = hashcap ? BosskillV2ClipHashCap : noto ? BosskillV2ClipNoto : BosskillV2ClipCyberlord;
+            BosskillEarthmoverClip = hashcap ? BosskillEarthmoverClipHashCap : noto ? BosskillEarthmoverClipNoto : BosskillEarthmoverClipCyberlord;
+            V2EscapeClip = hashcap ? V2EscapeClipHashCap : noto ? V2EscapeClipNoto : V2EscapeClipCyberlord;
+            V2CowardClip = hashcap ? V2CowardClipHashCap : noto ? V2CowardClipNoto : V2CowardClipCyberlord; */
         }
 
         public static void PlayBosskillLine()

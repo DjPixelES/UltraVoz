@@ -84,17 +84,17 @@ namespace UltraVoice.Characters
 
         public static void LoadVoiceLines(BepInEx.Logging.ManualLogSource logger)
         {
-            SpawnClips = UltraVoicePlugin.LoadClips("Insurrectionist.Soil.insur_Spawn{0}.wav", 4);
-            AttackClips = UltraVoicePlugin.LoadClips("Insurrectionist.Soil.insur_Attack{0}.wav", 4);
-            AttackSpecialClips = UltraVoicePlugin.LoadClips("Insurrectionist.Soil.insur_AttackSpecial{0}.wav", 3);
-            StunClips = UltraVoicePlugin.LoadClips("Insurrectionist.Soil.insur_Stun{0}.wav", 2);
-            FrustratedClips = UltraVoicePlugin.LoadClips("Insurrectionist.Soil.insur_Frustration{0}.wav", 3);
-            DeathClips = UltraVoicePlugin.LoadClips("Insurrectionist.Soil.insur_Death{0}.wav", 2);
+            SpawnClips = UltraVoicePlugin.LoadClips("Insurrectionist.InsurrectionistVA.insur_Spawn{0}.wav", 4);
+            AttackClips = UltraVoicePlugin.LoadClips("Insurrectionist.InsurrectionistVA.insur_Attack{0}.wav", 4);
+            AttackSpecialClips = UltraVoicePlugin.LoadClips("Insurrectionist.InsurrectionistVA.insur_AttackSpecial{0}.wav", 3);
+            StunClips = UltraVoicePlugin.LoadClips("Insurrectionist.InsurrectionistVA.insur_Stun{0}.wav", 2);
+            FrustratedClips = UltraVoicePlugin.LoadClips("Insurrectionist.InsurrectionistVA.insur_Frustration{0}.wav", 3);
+            DeathClips = UltraVoicePlugin.LoadClips("Insurrectionist.InsurrectionistVA.insur_Death{0}.wav", 2);
 
-            AngrySpawnClip = UltraVoicePlugin.LoadClip("Insurrectionist.Soil.insur_SpawnSpecialAngry.wav");
-            RudeSpawnClip = UltraVoicePlugin.LoadClip("Insurrectionist.Soil.insur_SpawnSpecialRude.wav");
-            AngryKnockdownClip = UltraVoicePlugin.LoadClip("Insurrectionist.Soil.insur_DownedAngry.wav");
-            RudeKnockdownClip = UltraVoicePlugin.LoadClip("Insurrectionist.Soil.insur_DownedRude.wav");
+            AngrySpawnClip = UltraVoicePlugin.LoadClip("Insurrectionist.InsurrectionistVA.insur_SpawnSpecialAngry.wav");
+            RudeSpawnClip = UltraVoicePlugin.LoadClip("Insurrectionist.InsurrectionistVA.insur_SpawnSpecialRude.wav");
+            AngryKnockdownClip = UltraVoicePlugin.LoadClip("Insurrectionist.InsurrectionistVA.insur_DownedAngry.wav");
+            RudeKnockdownClip = UltraVoicePlugin.LoadClip("Insurrectionist.InsurrectionistVA.insur_DownedRude.wav");
 
             logger.LogInfo("Insurrectionist voice lines loaded successfully!");
         }

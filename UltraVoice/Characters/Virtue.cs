@@ -53,25 +53,35 @@ namespace UltraVoice.Characters
 
             return d.eid.enemyType == EnemyType.Virtue;
         }
-
-        public static AudioClip[] UseVirtueClips(AudioClip[] notoClips, AudioClip[] virchewClips)
+#region PROCEDIMIENTOS QUE SELECCIONAN LOS ARCHIVOS ORIGINALES
+        /* public static AudioClip[] UseVirtueClips(AudioClip[] notoClips, AudioClip[] virchewClips)
         {
             return UltraVoicePlugin.VirtueVoiceActorField != null && UltraVoicePlugin.VirtueVoiceActorField.value == UltraVoicePlugin.VirtueVoiceActor.Virchew
                 ? virchewClips
                 : notoClips;
+        } */
+#endregion
+
+#region PROCEDIMIENTOS QUE SELECCIONAN LOS ARCHIVOS NUEVOS
+        public static AudioClip[] UseVirtueClips(AudioClip[] virtueVAClips)
+        {
+            return UltraVoicePlugin.VirtueVoiceActorField != null && UltraVoicePlugin.VirtueVoiceActorField.value == UltraVoicePlugin.VirtueVoiceActor.VirtueVA
+                ? virtueVAClips
+                : virtueVAClips;
         }
+#endregion
 
         public static void LoadVoiceLines(BepInEx.Logging.ManualLogSource logger)
         {
-            SpawnClips = UltraVoicePlugin.LoadClips("Virtue.Noto.virtue_Spawn{0}.wav", 5);
-            AttackClips = UltraVoicePlugin.LoadClips("Virtue.Noto.virtue_Attack{0}.wav", 5);
-            EnrageClips = UltraVoicePlugin.LoadClips("Virtue.Noto.virtue_Enrage{0}.wav", 3);
-            DeathClips = UltraVoicePlugin.LoadClips("Virtue.Noto.virtue_Death{0}.wav", 3);
+            SpawnClips = UltraVoicePlugin.LoadClips("Virtue.VirtueVA.virtue_Spawn{0}.wav", 5);
+            AttackClips = UltraVoicePlugin.LoadClips("Virtue.VirtueVA.virtue_Attack{0}.wav", 5);
+            EnrageClips = UltraVoicePlugin.LoadClips("Virtue.VirtueVA.virtue_Enrage{0}.wav", 3);
+            DeathClips = UltraVoicePlugin.LoadClips("Virtue.VirtueVA.virtue_Death{0}.wav", 3);
 
-            SpawnClipsVirchew = UltraVoicePlugin.LoadClips("Virtue.Virchew.virtue_Spawn{0}.wav", 5);
+            /* SpawnClipsVirchew = UltraVoicePlugin.LoadClips("Virtue.Virchew.virtue_Spawn{0}.wav", 5);
             AttackClipsVirchew = UltraVoicePlugin.LoadClips("Virtue.Virchew.virtue_Attack{0}.wav", 5);
             EnrageClipsVirchew = UltraVoicePlugin.LoadClips("Virtue.Virchew.virtue_Enrage{0}.wav", 3);
-            DeathClipsVirchew = UltraVoicePlugin.LoadClips("Virtue.Virchew.virtue_Death{0}.wav", 3);
+            DeathClipsVirchew = UltraVoicePlugin.LoadClips("Virtue.Virchew.virtue_Death{0}.wav", 3); */
 
             logger.LogInfo("Virtue voice lines loaded successfully!");
         }
@@ -90,7 +100,7 @@ namespace UltraVoice.Characters
             VoiceManager.enemySpawnTimes[__instance] = Time.time;
 
             VoiceManager.PlayRandomVoice(__instance, "Virtue",
-                VirtueCharacter.UseVirtueClips(VirtueCharacter.SpawnClips, VirtueCharacter.SpawnClipsVirchew),
+                VirtueCharacter.UseVirtueClips(VirtueCharacter.SpawnClips),
                 VirtueCharacter.SpawnSubs,
                 randomPitch: true
             );
@@ -125,7 +135,7 @@ namespace UltraVoice.Characters
 
             if (Random.Range(0f, 1f) < 0.5f)
                 VoiceManager.PlayRandomVoice(drone, "Virtue",
-                        VirtueCharacter.UseVirtueClips(VirtueCharacter.AttackClips, VirtueCharacter.AttackClipsVirchew),
+                        VirtueCharacter.UseVirtueClips(VirtueCharacter.AttackClips),
                         VirtueCharacter.AttackSubs,
                         randomPitch: true
                 );
@@ -150,7 +160,7 @@ namespace UltraVoice.Characters
             yield return new WaitForSeconds(0.1f);
 
             VoiceManager.PlayRandomVoice(drone, "Virtue",
-                VirtueCharacter.UseVirtueClips(VirtueCharacter.EnrageClips, VirtueCharacter.EnrageClipsVirchew),
+                VirtueCharacter.UseVirtueClips(VirtueCharacter.EnrageClips),
                 VirtueCharacter.EnrageSubs,
                 interrupt: true,
                 randomPitch: true
@@ -176,7 +186,7 @@ namespace UltraVoice.Characters
             yield return new WaitForSeconds(0f);
 
             VoiceManager.PlayRandomVoice(drone, "Virtue",
-                VirtueCharacter.UseVirtueClips(VirtueCharacter.DeathClips, VirtueCharacter.DeathClipsVirchew),
+                VirtueCharacter.UseVirtueClips(VirtueCharacter.DeathClips),
                 null,
                 interrupt: true,
                 randomPitch: true

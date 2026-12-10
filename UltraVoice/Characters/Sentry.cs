@@ -54,28 +54,28 @@ namespace UltraVoice.Characters
             "Seriously!?"
         };
 
-        public static AudioClip[] UseSentryClips(AudioClip[] notoClips, AudioClip[] goobClips)
+        public static AudioClip[] UseSentryClips(AudioClip[] sentryVAClips)
         {
-            return UltraVoicePlugin.SentryVoiceActorField != null && UltraVoicePlugin.SentryVoiceActorField.value == UltraVoicePlugin.SentryVoiceActor.Goober
-                ? goobClips
-                : notoClips;
+            return UltraVoicePlugin.SentryVoiceActorField != null && UltraVoicePlugin.SentryVoiceActorField.value == UltraVoicePlugin.SentryVoiceActor.SentryVA
+                ? sentryVAClips
+                : sentryVAClips;
         }
 
         public static void LoadVoiceLines(BepInEx.Logging.ManualLogSource logger)
         {
-            DigInClips = UltraVoicePlugin.LoadClips("Sentry.Noto.tur_DigIn{0}.wav", 6);
-            InterruptPainClips = UltraVoicePlugin.LoadClips("Sentry.Noto.tur_Pain{0}.wav", 2);
-            InterruptClips = UltraVoicePlugin.LoadClips("Sentry.Noto.tur_Interrupt{0}.wav", 5);
-            ShootClips = UltraVoicePlugin.LoadClips("Sentry.Noto.tur_Fire{0}.wav", 3);
-            KickClips = UltraVoicePlugin.LoadClips("Sentry.Noto.tur_Kick{0}.wav", 3);
-            DeathClips = UltraVoicePlugin.LoadClips("Sentry.Noto.tur_Death{0}.wav", 2);
+            DigInClips = UltraVoicePlugin.LoadClips("Sentry.SentryVA.tur_DigIn{0}.wav", 6);
+            InterruptPainClips = UltraVoicePlugin.LoadClips("Sentry.SentryVA.tur_Pain{0}.wav", 2);
+            InterruptClips = UltraVoicePlugin.LoadClips("Sentry.SentryVA.tur_Interrupt{0}.wav", 5);
+            ShootClips = UltraVoicePlugin.LoadClips("Sentry.SentryVA.tur_Fire{0}.wav", 3);
+            KickClips = UltraVoicePlugin.LoadClips("Sentry.SentryVA.tur_Kick{0}.wav", 3);
+            DeathClips = UltraVoicePlugin.LoadClips("Sentry.SentryVA.tur_Death{0}.wav", 2);
 
-            DigInClipsGoob = UltraVoicePlugin.LoadClips("Sentry.Goober.tur_DigIn{0}.wav", 6);
+            /* DigInClipsGoob = UltraVoicePlugin.LoadClips("Sentry.Goober.tur_DigIn{0}.wav", 6);
             InterruptPainClipsGoob = UltraVoicePlugin.LoadClips("Sentry.Goober.tur_Pain{0}.wav", 2);
             InterruptClipsGoob = UltraVoicePlugin.LoadClips("Sentry.Goober.tur_Interrupt{0}.wav", 5);
             ShootClipsGoob = UltraVoicePlugin.LoadClips("Sentry.Goober.tur_Fire{0}.wav", 3);
             KickClipsGoob = UltraVoicePlugin.LoadClips("Sentry.Goober.tur_Kick{0}.wav", 3);
-            DeathClipsGoob = UltraVoicePlugin.LoadClips("Sentry.Goober.tur_Death{0}.wav", 2);
+            DeathClipsGoob = UltraVoicePlugin.LoadClips("Sentry.Goober.tur_Death{0}.wav", 2); */
 
             logger.LogInfo("Sentry voice lines loaded successfully!");
         }
@@ -89,7 +89,7 @@ namespace UltraVoice.Characters
             if (!UltraVoicePlugin.SentryVoiceEnabled.value) return;
 
             VoiceManager.PlayRandomVoice(__instance, "Sentry",
-                SentryCharacter.UseSentryClips(SentryCharacter.DigInClips, SentryCharacter.DigInClipsGoob),
+                SentryCharacter.UseSentryClips(SentryCharacter.DigInClips),
                 SentryCharacter.DigInSubs,
                 false,
                 randomPitch: true
@@ -105,7 +105,7 @@ namespace UltraVoice.Characters
             if (!UltraVoicePlugin.SentryVoiceEnabled.value) return;
 
             VoiceManager.PlayRandomVoice(__instance, "Sentry",
-                SentryCharacter.UseSentryClips(SentryCharacter.ShootClips, SentryCharacter.ShootClipsGoob),
+                SentryCharacter.UseSentryClips(SentryCharacter.ShootClips),
                 SentryCharacter.ShootSubs,
                 false,
                 randomPitch: true
@@ -121,7 +121,7 @@ namespace UltraVoice.Characters
             if (!UltraVoicePlugin.SentryVoiceEnabled.value) return;
 
             VoiceManager.PlayRandomVoice(__instance, "Sentry",
-                SentryCharacter.UseSentryClips(SentryCharacter.KickClips, SentryCharacter.KickClipsGoob),
+                SentryCharacter.UseSentryClips(SentryCharacter.KickClips),
                 SentryCharacter.KickSubs,
                 false,
                 randomPitch: true
@@ -137,14 +137,14 @@ namespace UltraVoice.Characters
             if (!UltraVoicePlugin.SentryVoiceEnabled.value) return;
 
             VoiceManager.PlayRandomVoice(__instance, "Sentry",
-                SentryCharacter.UseSentryClips(SentryCharacter.InterruptPainClips, SentryCharacter.InterruptPainClipsGoob),
+                SentryCharacter.UseSentryClips(SentryCharacter.InterruptPainClips),
                 null,
                 true,
                 randomPitch: true
             );
 
             VoiceManager.PlayRandomVoiceDelayed(0.75f, __instance, "Sentry",
-                SentryCharacter.UseSentryClips(SentryCharacter.InterruptClips, SentryCharacter.InterruptClipsGoob),
+                SentryCharacter.UseSentryClips(SentryCharacter.InterruptClips),
                 SentryCharacter.InterruptSubs,
                 interrupt: true,
                 randomPitch: true
@@ -168,8 +168,7 @@ namespace UltraVoice.Characters
                 __instance,
                 "Sentry",
                 SentryCharacter.UseSentryClips(
-                    SentryCharacter.InterruptPainClips,
-                    SentryCharacter.InterruptPainClipsGoob
+                    SentryCharacter.InterruptPainClips
                 ),
                 null,
                 true,
@@ -186,7 +185,7 @@ namespace UltraVoice.Characters
             if (!UltraVoicePlugin.SentryVoiceEnabled.value) return;
 
             VoiceManager.PlayRandomVoice(__instance, "Sentry",
-                SentryCharacter.UseSentryClips(SentryCharacter.DeathClips, SentryCharacter.DeathClipsGoob),
+                SentryCharacter.UseSentryClips(SentryCharacter.DeathClips),
                 null,
                 true,
                 randomPitch: true

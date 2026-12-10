@@ -194,7 +194,7 @@ namespace UltraVoice.Characters
                     continue;
 
                 VoiceManager.PlayRandomVoice(player, "ShopTerminal",
-                    UseTerminalClips(WaveCompleteClips, WaveCompleteClipsGoober),
+                    UseTerminalClips(WaveCompleteClips),
                     WaveCompleteSubs,
                     colorOverride: SubtitleColor,
                     spatialBlend: 0f
@@ -223,6 +223,8 @@ namespace UltraVoice.Characters
             VoiceManager.PlayRandomVoice(zone, "ShopTerminal", clips, subs, colorOverride: SubtitleColor);
         }
 
+#region PROCEDIMIENTOS QUE SELECCIONAN LOS ARCHIVOS NUEVOS
+/*
         public static AudioClip[] UseTerminalClips(AudioClip[] bouncyClips, AudioClip[] gooberClips)
         {
             return UsingGoober ? gooberClips : bouncyClips;
@@ -232,10 +234,28 @@ namespace UltraVoice.Characters
         {
             return UsingGoober ? gooberClip : bouncyClip;
         }
+*/
+#endregion
+
+#region PROCEDIMIENTOS QUE SELECCIONAN LOS ARCHIVOS NUEVOS
+        public static AudioClip[] UseTerminalClips(AudioClip[] terminalVAClips)
+        {
+            return terminalVAClips;
+        }
+
+        public static AudioClip UseTerminalClip(AudioClip terminalVAClip)
+        {
+            return terminalVAClip;
+        }
+#endregion
 
         public static bool UsingGoober =>
             UltraVoicePlugin.ShopTerminalVoiceActorField != null
             && UltraVoicePlugin.ShopTerminalVoiceActorField.value == UltraVoicePlugin.ShopTerminalVoiceActor.Goober;
+            
+        public static bool UsingTerminalVA =>
+            UltraVoicePlugin.ShopTerminalVoiceActorField != null
+            && UltraVoicePlugin.ShopTerminalVoiceActorField.value == UltraVoicePlugin.ShopTerminalVoiceActor.TerminalVA;
 
         public static IEnumerator PurchaseRoutine(ShopZone zone)
         {
@@ -299,7 +319,8 @@ namespace UltraVoice.Characters
             );
         }
 
-        public static void PlayScriptedLine(ShopZone zone, AudioClip clip, string firstSub, params (float bouncyDelay, float gooberDelay, string text)[] followUps)
+        //VERSIÓN DE PROCEDIMIENTO CON UsingGoober, NO USARLO SI ES SOLO UN VOICE ACTOR
+        /* public static void PlayScriptedLine(ShopZone zone, AudioClip clip, string firstSub, params (float bouncyDelay, float gooberDelay, string text)[] followUps)
         {
             UltraVoicePlugin.Instance.StartCoroutine(Routine());
 
@@ -322,7 +343,34 @@ namespace UltraVoice.Characters
                     VoiceManager.ShowSubtitle(text, src, SubtitleColor);
                 }
             }
+        } */
+
+        public static void PlayScriptedLine(ShopZone zone, AudioClip clip, string firstSub, params (float terminalVADelay, string text)[] followUps)
+        {
+            UltraVoicePlugin.Instance.StartCoroutine(Routine());
+
+            IEnumerator Routine()
+            {
+                var src = VoiceManager.CreateVoiceSource(zone, "ShopTerminal", clip, firstSub,
+                    subtitleColor: SubtitleColor
+                );
+
+                if (src == null)
+                    yield break;
+
+                foreach (var (terminalVADelay, text) in followUps)
+                {
+                    yield return new WaitForSeconds(terminalVADelay);
+
+                    if (!src)
+                        yield break;
+
+                    VoiceManager.ShowSubtitle(text, src, SubtitleColor);
+                }
+            }
         }
+
+        
 
         public static void LoadVoiceLines(BepInEx.Logging.ManualLogSource logger)
         {
