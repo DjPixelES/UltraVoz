@@ -1,6 +1,6 @@
 # Licencia de Actuación de Voz
 
-Esta licencia **solamente aplica a las grabaciones de voz** distribuidas con UltraVoz (en el repositorio, toda grabación en: `UltraVoice/Resources/`). **No** aplica al código fuente, el cual está sujeto a la licencia GPL v3.0 (véase [`LICENSE`](LICENSE)).
+Esta licencia **solamente aplica a las grabaciones de voz** distribuidas con UltraVoz (en el repositorio, toda grabación en: `UltraVoice/Resources/`). **No** aplica al código fuente, el cual está sujeto a la licencia GPL v3.0 (véase [`LICENSE`](LICENSE.md)).
 
 ## Derechos
 
