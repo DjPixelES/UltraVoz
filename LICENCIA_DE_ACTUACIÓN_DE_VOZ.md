@@ -10,8 +10,8 @@ Toda grabación de voz se mantiene como propiedad absoluta del actor de voz que 
 
 Este repositorio no da permiso alguno para redistribuir, reusar, modificar, usar como muestra, o incorporar estas grabaciones en cualquier otro trabajo. Las grabaciones se proveen únicamente como parte de UltraVoz.
 
-Distribuir el código bajo la GPL-3.0 **no** da ningún derecho a las grabaciones. Cualquier *fork*, redistribución, o trabajo derivado que incluya estas grabaciones debe hacerlo úniamente bajo el permiso de los actores de voz.
+Distribuir el código bajo la GPL-3.0 **no** da ningún derecho a las grabaciones. Cualquier *fork*, redistribución, o trabajo derivado que incluya estas grabaciones debe hacerlo únicamente bajo el permiso de los actores de voz.
 
-## Derecho a la eliminiación
+## Derecho a la eliminación
 
-Todos los actores de voz pueden solicitar que sus grabaciones sean eliminadas de UltraVoz y de cualquiera de sus *forks* redistribuciones o trabajos derivados en cualquier momento y por cualquier motivo. Ante dicha solicitud, sus grabaciones respectivas deben ser **eliminadas inmediatamente**.
+Todos los actores de voz pueden solicitar que sus grabaciones sean eliminadas de UltraVoz y de cualquiera de sus *forks*, redistribuciones o trabajos derivados en cualquier momento y por cualquier motivo. Ante dicha solicitud, sus grabaciones respectivas deben ser **eliminadas inmediatamente**.
