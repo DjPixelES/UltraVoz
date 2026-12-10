@@ -286,7 +286,7 @@ namespace UltraVoice.Characters
             logger.LogInfo("Se han cargado las líneas del Espadachín. / Swordsmachine voice lines loaded successfully!");
         }
 #endregion
-#region PROCEDIMIENTOS QUE EJECUTAN Y SINCRONIZAN SUBTITULOS CON SUS AUDIOS
+#region PROCEDIMIENTOS QUE EJECUTAN Y SINCRONIZAN SUBTITULOS CON SUS AUDIOS (CONTIENE MAS DIALOGOS, EDITARLOS CONFORME AL IDIOMA QUE DESEE)
         public static void PlayRangedVoice(SwordsMachine sm)
         {
             if (!UltraVoicePlugin.SwordsmachineVoiceEnabled.value)
