@@ -10,6 +10,7 @@ namespace UltraVoice.Characters
     public class SwordsmachineCharacter
     {
 
+#region VARIABLES PARA SUBTITULOS Y AUDIOS
         public static AudioClip IntroClip;
         public static AudioClip IntroClipSecond;
         public static AudioClip SpawnClipSecret;
@@ -69,7 +70,8 @@ namespace UltraVoice.Characters
         public static AudioClip[] KnockdownClipsSoil;
         public static AudioClip[] RangedClipsNoto;
         public static AudioClip[] RangedClipsSoil;
-
+#endregion
+#region ARREGLOS DE SUBTITULOS (EDITARLOS CONFORME AL IDIOMA QUE DESEE)
         public static readonly string[] EnrageSubs =
         {
             "... YA VAS A VER.",
@@ -116,8 +118,8 @@ namespace UltraVoice.Characters
             "¡AGUÁNTATE LA SEQUÍA, IDIOTA!",
             "UYYY, ¡¿TENÍAS SED?!"
         };
-
-
+#endregion
+#region ASIGNACION DE COLORES PARA SWORDMACHINE, AGONY Y TUNDRA
         public static Color SwordsmachineColor => VoiceManager.GetEnemyTypeColor(EnemyType.Swordsmachine);
         public static Color AgonyColor = new Color(0.79f, 0.17f, 0.17f);
         public static Color TundraColor = new Color(0.2f, 0.73f, 0.87f);
@@ -127,7 +129,8 @@ namespace UltraVoice.Characters
 
         public static bool FirstFightDone = false;
         public static bool FirstFightLinePlayed = false;
-
+#endregion
+#region PROCEDIMIENTO DE CHEQUEO DE SI EL MODELO SWORDMACHINE SEA AGONY O TUNDRA
         public static bool IsAgony(SwordsMachine sm)
         {
             return sm.gameObject.name.Contains("Agony");
@@ -153,7 +156,8 @@ namespace UltraVoice.Characters
 
             return SwordsmachineColor;
         }
-
+#endregion
+#region PROCEDIMIENTOS QUE SELECCIONAN LOS ARCHIVOS Y SUBTITULOS ORIGINALES
         /*public static AudioClip UseSwordsmachineClip(AudioClip melClip, AudioClip notoClip, AudioClip soilClip)
         {
             if (UltraVoicePlugin.SwordsmachineVoiceActorField == null)
@@ -170,20 +174,6 @@ namespace UltraVoice.Characters
             }
         }*/
 
-        public static AudioClip UseSwordsmachineClip(AudioClip enderClips)
-        {
-            if (UltraVoicePlugin.SwordsmachineVoiceActorField == null)
-                return enderClips;
-
-            switch (UltraVoicePlugin.SwordsmachineVoiceActorField.value)
-            {
-                case UltraVoicePlugin.SwordsmachineVoiceActor.EnderGear:
-                    return enderClips;
-                default:
-                    return enderClips;
-            }
-        }
-
         /*public static AudioClip[] UseSwordsmachineClips(AudioClip[] melClips, AudioClip[] notoClips, AudioClip[] soilClips)
         {
             if (UltraVoicePlugin.SwordsmachineVoiceActorField == null)
@@ -199,6 +189,21 @@ namespace UltraVoice.Characters
                     return melClips;
             }
         }*/
+#endregion
+#region PROCEDIMIENTOS QUE SELECCIONAN LOS ARCHIVOS Y SUBTITULOS NUEVO
+        public static AudioClip UseSwordsmachineClip(AudioClip enderClips)
+        {
+            if (UltraVoicePlugin.SwordsmachineVoiceActorField == null)
+                return enderClips;
+
+            switch (UltraVoicePlugin.SwordsmachineVoiceActorField.value)
+            {
+                case UltraVoicePlugin.SwordsmachineVoiceActor.EnderGear:
+                    return enderClips;
+                default:
+                    return enderClips;
+            }
+        }
 
         public static AudioClip[] UseSwordsmachineClips(AudioClip[] enderClips)
         {
@@ -213,7 +218,8 @@ namespace UltraVoice.Characters
                     return enderClips;
             }
         }
-
+#endregion
+#region ASIGNADOR DE AUDIOS EN VARIABLES
         public static void LoadVoiceLines(BepInEx.Logging.ManualLogSource logger)
         {
             IntroClip = UltraVoicePlugin.LoadClip("Swordsmachine.EndegGear.sm_SpawnSpecial.wav");
@@ -279,7 +285,8 @@ namespace UltraVoice.Characters
 
             logger.LogInfo("Se han cargado las líneas del Espadachín. / Swordsmachine voice lines loaded successfully!");
         }
-
+#endregion
+#region PROCEDIMIENTOS QUE EJECUTAN Y SINCRONIZAN SUBTITULOS CON SUS AUDIOS
         public static void PlayRangedVoice(SwordsMachine sm)
         {
             if (!UltraVoicePlugin.SwordsmachineVoiceEnabled.value)
@@ -728,4 +735,5 @@ namespace UltraVoice.Characters
             );
         }
     }
+#endregion
 }
